@@ -1,0 +1,229 @@
+{
+ "formato": "17-tela-dividida-explicativa",
+ "estilo": "editai",
+ "titulo": "Apareça na IA do Google",
+ "rosto": {
+  "topo": 660,
+  "queixo": 1270,
+  "centro": 545
+ },
+ "correcoes": {
+  "92": "Claude",
+  "69": "e sim a",
+  "90": "/search"
+ },
+ "destaques": [
+  1,
+  6,
+  11,
+  19,
+  48,
+  57,
+  71,
+  89,
+  94,
+  101,
+  117,
+  140,
+  148,
+  167,
+  169
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "O que muda",
+    "itens": [
+     {
+      "texto": "Claude",
+      "icone": "ia",
+      "em": 1
+     },
+     {
+      "texto": "Google",
+      "icone": "olho",
+      "em": 6
+     },
+     {
+      "texto": "1º lugar",
+      "icone": "alvo",
+      "em": 11
+     }
+    ]
+   }
+  },
+  {
+   "de": 15,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "aviso",
+    "icone": "olho",
+    "texto": "Quase ninguém sabe disso",
+    "em": 19
+   }
+  },
+  {
+   "de": 24,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "Agora na busca",
+    "itens": [
+     {
+      "texto": "A IA responde no topo",
+      "icone": "ia",
+      "em": 37
+     },
+     {
+      "texto": "Quase ninguém rola",
+      "icone": "documento",
+      "em": 48
+     }
+    ]
+   }
+  },
+  {
+   "de": 54,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "conversa",
+    "titulo": "O seu cliente",
+    "itens": [
+     {
+      "de": "pessoa",
+      "texto": "Quem resolve isso pra mim?",
+      "em": 57
+     },
+     {
+      "de": "ia",
+      "texto": "O seu concorrente.",
+      "em": 71
+     }
+    ]
+   }
+  },
+  {
+   "de": 79,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "dado",
+    "valor": 1,
+    "texto": "comando resolve",
+    "em": 86
+   }
+  },
+  {
+   "de": 89,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "No Claude Code",
+    "itens": [
+     {
+      "texto": "Digita",
+      "icone": "chat",
+      "em": 89
+     },
+     {
+      "texto": "Cola o link",
+      "icone": "documento",
+      "em": 94
+     },
+     {
+      "texto": "Envia",
+      "icone": "envio",
+      "em": 101
+     }
+    ]
+   }
+  },
+  {
+   "de": 102,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "dado",
+    "valor": 12,
+    "texto": "agentes verificam o seu site",
+    "em": 102
+   }
+  },
+  {
+   "de": 115,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O que eles fazem",
+    "itens": [
+     {
+      "texto": "Encontram o que falta",
+      "icone": "olho",
+      "em": 117
+     },
+     {
+      "texto": "Escrevem a correção",
+      "icone": "documento",
+      "em": 123
+     },
+     {
+      "texto": "Esperam o seu sim",
+      "icone": "check",
+      "em": 128
+     }
+    ]
+   }
+  },
+  {
+   "de": 133,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Da próxima vez",
+    "itens": [
+     {
+      "texto": "Cliente",
+      "icone": "pessoa",
+      "em": 138
+     },
+     {
+      "texto": "Pesquisa",
+      "icone": "olho",
+      "em": 140
+     },
+     {
+      "texto": "Você aparece",
+      "icone": "check",
+      "em": 148
+     }
+    ]
+   }
+  },
+  {
+   "de": 152,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "aviso",
+    "icone": "ferramentas",
+    "texto": "Você só precisa de uma skill",
+    "em": 157
+   }
+  },
+  {
+   "de": 162,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 167,
+    "comente": {
+     "texto": "GOOGLE",
+     "em": 169
+    }
+   }
+  }
+ ]
+}

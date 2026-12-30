@@ -1,0 +1,30 @@
+{
+ "formato": "09-podcast-multicam",
+ "estilo": "editai",
+ "titulo": "O maior erro de quem começa a gravar",
+ "pessoas": {
+  "bia": "Bia",
+  "leo": "Leo"
+ },
+ "correcoes": {
+  "15": "perfeito.",
+  "27": "meses?",
+  "29": "meses!",
+  "35": "cozinha,",
+  "56": "Eu",
+  "61": "só,",
+  "66": "Adorei.",
+  "67": "Menos"
+ },
+ "destaques": [
+  4,
+  15,
+  18,
+  33,
+  42,
+  52,
+  59,
+  64,
+  70
+ ]
+}

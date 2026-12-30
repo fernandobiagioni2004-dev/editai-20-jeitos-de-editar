@@ -1,0 +1,152 @@
+{
+ "titulo": "Fundo de notícia",
+ "formato": "01-fundo-de-noticia",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10,
+ "dados": {
+  "site": "pixel diário",
+  "abas": [
+   "Últimas",
+   "Tecnologia",
+   "IA",
+   "Negócios",
+   "Cultura"
+  ],
+  "abaAtiva": 2,
+  "assunto": "INTELIGÊNCIA ARTIFICIAL",
+  "titulo": [
+   "IA já edita vídeos sozinha",
+   "e muda a rotina de",
+   "criadores de conteúdo"
+  ],
+  "resumo": [
+   "Ferramentas cortam pausas, escolhem",
+   "trechos e legendam o vídeo. Quem",
+   "publica todo dia já sente a diferença."
+  ],
+  "autor": "Por Redação Pixel",
+  "data": "7 dez 2026, 09h41 · 4 min de leitura",
+  "legendaDaFoto": "Editor com IA sugere os cortes. Foto: Divulgação",
+  "texto1": [
+   "Para muitos criadores, a edição",
+   "deixou de ser feita na mão. A IA",
+   "corta as pausas, escolhe os melhores",
+   "trechos e gera a legenda sozinha.",
+   "O criador revisa e aprova."
+  ],
+  "marcadas": [
+   2,
+   3
+  ],
+  "frase": "Editar virou pedir.",
+  "frasePe": "resume um criador ouvido pela reportagem",
+  "texto2": [
+   "Para quem publica todo dia, a rotina",
+   "muda de lugar. O papel do editor",
+   "agora é revisar e escolher: menos",
+   "trabalho braçal, mais decisão."
+  ]
+ },
+ "momentos": {
+  "rolar": "2.86s",
+  "marca": [
+   "3.45s",
+   "4.6s"
+  ],
+  "rolar2": "5.55s",
+  "circulo": "5.85s",
+  "perto": "6.45s"
+ },
+ "legendas": [
+  {
+   "texto": "Saiu agora:",
+   "t": [
+    0.67,
+    0.9
+   ],
+   "fim": 1.43
+  },
+  {
+   "texto": "a [IA] já edita",
+   "t": [
+    1.47,
+    1.6,
+    1.83,
+    1.9
+   ],
+   "fim": 2.23
+  },
+  {
+   "texto": "vídeo *sozinha.*",
+   "t": [
+    2.27,
+    2.53
+   ],
+   "fim": 3.0
+  },
+  {
+   "texto": "Ela corta as pausas,",
+   "t": [
+    3.07,
+    3.2,
+    3.37,
+    3.5
+   ],
+   "fim": 3.95
+  },
+  {
+   "texto": "escolhe os *melhores*",
+   "t": [
+    4.0,
+    4.2,
+    4.33
+   ],
+   "fim": 4.73
+  },
+  {
+   "texto": "e gera a [legenda].",
+   "t": [
+    4.77,
+    5.03,
+    5.1,
+    5.17
+   ],
+   "fim": 5.75
+  },
+  {
+   "texto": "E olha essa frase:",
+   "t": [
+    5.8,
+    5.95,
+    6.1,
+    6.25
+   ],
+   "fim": 6.47
+  },
+  {
+   "texto": "[Editar virou pedir.]",
+   "t": [
+    6.5
+   ],
+   "fim": 7.8
+  },
+  {
+   "texto": "Você pede,",
+   "t": [
+    7.83,
+    8.07
+   ],
+   "fim": 8.5
+  },
+  {
+   "texto": "a *IA* edita.",
+   "t": [
+    8.53,
+    8.7,
+    8.87
+   ],
+   "fim": 9.37
+  }
+ ]
+}

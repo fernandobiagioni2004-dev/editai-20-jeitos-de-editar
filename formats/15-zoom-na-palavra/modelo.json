@@ -1,0 +1,81 @@
+{
+ "titulo": "Zoom na palavra",
+ "formato": "15-zoom-na-palavra",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10,
+ "dados": {
+  "zooms": [
+   1.4,
+   1.6
+  ]
+ },
+ "momentos": {
+  "zoom": [
+   "1.4s",
+   "5.33s"
+  ],
+  "volta": [
+   "4.4s",
+   "9.1s"
+  ]
+ },
+ "legendas": [
+  {
+   "texto": "Você não precisa de",
+   "t": [
+    0.47,
+    0.63,
+    0.8,
+    1
+   ],
+   "fim": 1.4
+  },
+  {
+   "texto": "*EFEITO*",
+   "t": [
+    1.47
+   ],
+   "fim": 2.8,
+   "lugar": {
+    "tam": 78
+   }
+  },
+  {
+   "texto": "pra prender alguém.",
+   "t": [
+    2.87,
+    3.17,
+    3.53
+   ],
+   "fim": 4.2
+  },
+  {
+   "texto": "Precisa de",
+   "t": [
+    4.47,
+    4.87
+   ],
+   "fim": 5.35
+  },
+  {
+   "texto": "[RITMO.]",
+   "t": [
+    5.4
+   ],
+   "fim": 6.8,
+   "lugar": {
+    "tam": 78
+   }
+  },
+  {
+   "texto": "E de respiro.",
+   "t": [
+    6.93,
+    7.17,
+    7.4
+   ],
+   "fim": 8.1
+  }
+ ]
+}

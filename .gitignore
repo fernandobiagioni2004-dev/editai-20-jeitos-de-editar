@@ -1,0 +1,11 @@
+# O que é da pessoa nunca vai para o repositório
+entrada/*
+projetos/*
+saida/*
+!entrada/.gitkeep
+!projetos/.gitkeep
+!saida/.gitkeep
+.env
+.env.*
+node_modules/
+.DS_Store

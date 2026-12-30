@@ -1,0 +1,260 @@
+{
+ "formato": "13-reels-de-negocio",
+ "estilo": "editai",
+ "titulo": "Skill que encontra skills",
+ "rosto": {
+  "topo": 685,
+  "queixo": 1455,
+  "centro": 540
+ },
+ "correcoes": {
+  "40": "outra",
+  "150": "comenta",
+  "151": "",
+  "152": "",
+  "62": "1",
+  "139": "você"
+ },
+ "destaques": [
+  5,
+  18,
+  29,
+  36,
+  49,
+  54,
+  63,
+  73,
+  76,
+  87,
+  91,
+  96,
+  103,
+  109,
+  117,
+  125,
+  135,
+  142,
+  150,
+  153
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "atras": {
+    "texto": "SKILL"
+   }
+  },
+  {
+   "de": 10,
+   "tipo": "rosto",
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "Quase ninguém sabe",
+      "icone": "olho",
+      "em": 17
+     }
+    ]
+   },
+   "zooms": [
+    {
+     "em": 10,
+     "forca": 0.5
+    }
+   ]
+  },
+  {
+   "de": 23,
+   "tipo": "rosto",
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "Engenheiro da Vercel",
+      "icone": "pessoa",
+      "em": 25
+     }
+    ]
+   }
+  },
+  {
+   "de": 30,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "O que ela faz",
+    "itens": [
+     {
+      "texto": "Procura",
+      "icone": "olho",
+      "em": 34
+     },
+     {
+      "texto": "Encontra",
+      "icone": "alvo",
+      "em": 36
+     },
+     {
+      "texto": "Skill certa",
+      "icone": "check",
+      "em": 41
+     }
+    ]
+   }
+  },
+  {
+   "de": 45,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "De onde ela busca",
+    "itens": [
+     {
+      "texto": "skills.sh",
+      "icone": "casa",
+      "em": 49
+     },
+     {
+      "texto": "Diretório aberto",
+      "icone": "documento",
+      "em": 53
+     },
+     {
+      "texto": "Mais de 1,4 milhão",
+      "icone": "grafico",
+      "em": 62
+     }
+    ]
+   }
+  },
+  {
+   "de": 67,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 74,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "conversa",
+    "titulo": "Você pede",
+    "itens": [
+     {
+      "de": "pessoa",
+      "texto": "Vídeos pras minhas redes sociais",
+      "em": 75
+     }
+    ]
+   }
+  },
+  {
+   "de": 81,
+   "tipo": "rosto",
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "Diretório inteiro",
+      "icone": "documento",
+      "em": 87
+     }
+    ]
+   }
+  },
+  {
+   "de": 89,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O que ela olha",
+    "itens": [
+     {
+      "texto": "Instalações",
+      "icone": "grafico",
+      "em": 91
+     },
+     {
+      "texto": "Quem publicou",
+      "icone": "pessoa",
+      "em": 96
+     },
+     {
+      "texto": "O que se encaixa",
+      "icone": "alvo",
+      "em": 103
+     }
+    ]
+   }
+  },
+  {
+   "de": 108,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "E ainda instala",
+    "itens": [
+     {
+      "texto": "Instala",
+      "icone": "envio",
+      "em": 109
+     },
+     {
+      "texto": "Claude Code",
+      "icone": "ia",
+      "em": 112
+     },
+     {
+      "texto": "1 comando",
+      "icone": "check",
+      "em": 116
+     }
+    ]
+   }
+  },
+  {
+   "de": 118,
+   "tipo": "rosto",
+   "zoom": true,
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "A mais instalada",
+      "icone": "grafico",
+      "em": 125
+     }
+    ]
+   }
+  },
+  {
+   "de": 131,
+   "tipo": "rosto",
+   "atras": {
+    "texto": "4 MILHÕES",
+    "em": 134
+   }
+  },
+  {
+   "de": 138,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 145,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 149,
+    "comente": {
+     "texto": "SKILL",
+     "em": 150
+    }
+   }
+  }
+ ]
+}

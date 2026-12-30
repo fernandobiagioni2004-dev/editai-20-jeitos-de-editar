@@ -1,0 +1,88 @@
+{
+ "formato": "10-reels-de-carrossel",
+ "estilo": "editai",
+ "titulo": "4 ajustes no celular",
+ "correcoes": {
+  "10": "Um:",
+  "13": "lente.",
+  "14": "Dedo",
+  "21": "Dois:",
+  "26": "janela.",
+  "27": "Luz",
+  "34": "Três:",
+  "39": "trás.",
+  "40": "Ela",
+  "49": "Quatro:",
+  "53": "microfone.",
+  "54": "Som"
+ },
+ "destaques": [
+  0,
+  6,
+  13,
+  26,
+  39,
+  53,
+  62
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "carrossel",
+    "arroba": "@seuperfil",
+    "paginas": [
+     {
+      "foto": "assets/1.png",
+      "em": 0
+     },
+     {
+      "foto": "assets/2.png",
+      "em": 10,
+      "foco": {
+       "x": 0.52,
+       "y": 0.43,
+       "escala": 1.95,
+       "em": 14
+      }
+     },
+     {
+      "foto": "assets/3.png",
+      "em": 21,
+      "foco": {
+       "x": 0.62,
+       "y": 0.41,
+       "escala": 1.95,
+       "em": 27
+      }
+     },
+     {
+      "foto": "assets/4.png",
+      "em": 34,
+      "foco": {
+       "x": 0.48,
+       "y": 0.46,
+       "escala": 1.9,
+       "em": 40
+      }
+     },
+     {
+      "foto": "assets/5.png",
+      "em": 49,
+      "foco": {
+       "x": 0.5,
+       "y": 0.4,
+       "escala": 1.95,
+       "em": 54
+      }
+     },
+     {
+      "foto": "assets/6.png",
+      "em": 62
+     }
+    ]
+   }
+  }
+ ]
+}

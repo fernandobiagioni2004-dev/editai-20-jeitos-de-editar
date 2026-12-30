@@ -1,0 +1,33 @@
+{
+ "nome": "Pixelado",
+ "descricao": "Papel quadriculado claro, desenhos de videogame antigo e legenda em etiqueta escura. Tecnologia, tutoriais e curiosidades.",
+ "visual": "pixel",
+ "guia": "docs/pixelado.md",
+ "cores": {
+  "principal": "#e5634a",
+  "secundaria": "#b8432c",
+  "fundo": "#f0efeb",
+  "superficie": "#ffffff",
+  "texto": "#1c1c1c"
+ },
+ "fontes": {
+  "titulo": "Inter",
+  "texto": "Inter",
+  "tecnica": "JetBrains Mono"
+ },
+ "cantos": 0.6,
+ "legenda": {
+  "destaque": "nenhum",
+  "tamanho": 50,
+  "palavrasPorBloco": 3,
+  "caixaAlta": true,
+  "caixa": true
+ },
+ "animacao": "degraus",
+ "cinema": false,
+ "sombra": 0.12,
+ "transicao": "corte",
+ "fundoDoPainel": "papel",
+ "zoom": 1.08,
+ "barraDeProgresso": false
+}

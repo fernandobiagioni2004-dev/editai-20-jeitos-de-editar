@@ -1,0 +1,266 @@
+{
+ "formato": "12-youtube-explicativo",
+ "estilo": "editai",
+ "titulo": "Uma gravação, uma semana de conteúdo",
+ "rosto": {
+  "topo": 155,
+  "queixo": 815,
+  "centro": 965
+ },
+ "correcoes": {
+  "25": "Primeiro,",
+  "27": "tema.",
+  "28": "Escolha",
+  "47": "Anote",
+  "50": "curtas,",
+  "52": "pronto,",
+  "58": "Segundo,",
+  "60": "gravação.",
+  "61": "Ligue",
+  "66": "só,",
+  "72": "Errou?",
+  "73": "Respire",
+  "77": "frase.",
+  "78": "O",
+  "84": "Terceiro,",
+  "86": "cortes.",
+  "87": "Cada",
+  "99": "YouTube,",
+  "106": "Reels.",
+  "108": "o",
+  "111": "esse:",
+  "113": "pergunta,",
+  "114": ""
+ },
+ "destaques": [
+  4,
+  10,
+  18,
+  23,
+  30,
+  48,
+  57,
+  63,
+  79,
+  91,
+  99,
+  106,
+  113,
+  116,
+  118,
+  121
+ ],
+ "capitulos": [
+  {
+   "de": 0,
+   "titulo": ""
+  },
+  {
+   "de": 25,
+   "titulo": "1. O tema"
+  },
+  {
+   "de": 58,
+   "titulo": "2. A gravação"
+  },
+  {
+   "de": 84,
+   "titulo": "3. Os cortes"
+  },
+  {
+   "de": 107,
+   "titulo": "Resumo"
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "pessoa"
+  },
+  {
+   "de": 11,
+   "tipo": "lado",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "A semana inteira",
+    "itens": [
+     {
+      "texto": "Uma gravação",
+      "icone": "video",
+      "em": 16
+     },
+     {
+      "texto": "Cortes",
+      "icone": "ferramentas",
+      "em": 21
+     },
+     {
+      "texto": "Semana",
+      "icone": "calendario",
+      "em": 23
+     }
+    ]
+   }
+  },
+  {
+   "de": 25,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "capitulo",
+    "numero": "1",
+    "texto": "O tema"
+   }
+  },
+  {
+   "de": 28,
+   "tipo": "lado",
+   "grafico": {
+    "tipo": "aviso",
+    "icone": "chat",
+    "texto": "Uma pergunta que os clientes fazem sempre",
+    "em": 29
+   }
+  },
+  {
+   "de": 37,
+   "tipo": "pessoa",
+   "zoom": true
+  },
+  {
+   "de": 47,
+   "tipo": "lado",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O roteiro",
+    "itens": [
+     {
+      "texto": "Primeira resposta curta",
+      "icone": "documento",
+      "em": 48
+     },
+     {
+      "texto": "Segunda resposta curta",
+      "icone": "documento",
+      "em": 49
+     },
+     {
+      "texto": "Terceira resposta curta",
+      "icone": "documento",
+      "em": 50
+     }
+    ]
+   }
+  },
+  {
+   "de": 58,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "capitulo",
+    "numero": "2",
+    "texto": "A gravação"
+   }
+  },
+  {
+   "de": 61,
+   "tipo": "pessoa"
+  },
+  {
+   "de": 72,
+   "tipo": "lado",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Quando errar",
+    "itens": [
+     {
+      "texto": "Respire",
+      "icone": "relogio",
+      "em": 73
+     },
+     {
+      "texto": "Repita",
+      "icone": "microfone",
+      "em": 75
+     },
+     {
+      "texto": "Corte",
+      "icone": "ferramentas",
+      "em": 79
+     }
+    ]
+   }
+  },
+  {
+   "de": 84,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "capitulo",
+    "numero": "3",
+    "texto": "Os cortes"
+   }
+  },
+  {
+   "de": 87,
+   "tipo": "lado",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O que sai de uma gravação",
+    "itens": [
+     {
+      "texto": "Vídeo inteiro no YouTube",
+      "icone": "video",
+      "em": 94
+     },
+     {
+      "texto": "Primeiro Reel",
+      "icone": "envio",
+      "em": 102
+     },
+     {
+      "texto": "Segundo Reel",
+      "icone": "envio",
+      "em": 104
+     },
+     {
+      "texto": "Terceiro Reel",
+      "icone": "envio",
+      "em": 105
+     }
+    ]
+   }
+  },
+  {
+   "de": 107,
+   "tipo": "pessoa"
+  },
+  {
+   "de": 112,
+   "tipo": "lado",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "O caminho",
+    "itens": [
+     {
+      "texto": "Pergunta",
+      "icone": "chat",
+      "em": 113
+     },
+     {
+      "texto": "Gravação",
+      "icone": "microfone",
+      "em": 116
+     },
+     {
+      "texto": "Vídeos",
+      "icone": "video",
+      "em": 118
+     }
+    ]
+   }
+  },
+  {
+   "de": 119,
+   "tipo": "pessoa",
+   "zoom": true
+  }
+ ]
+}

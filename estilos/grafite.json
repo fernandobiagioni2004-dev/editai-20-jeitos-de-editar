@@ -1,0 +1,13 @@
+{
+  "nome": "Grafite",
+  "descricao": "Escuro elegante, com detalhes em dourado claro. Consultoria, imóveis, direito e finanças.",
+  "cores": { "principal": "#e6c388", "secundaria": "#f3e3c6", "fundo": "#121214", "superficie": "#232327", "texto": "#f4f1ec" },
+  "fontes": { "titulo": "Outfit", "texto": "Outfit", "tecnica": "Outfit" },
+  "cantos": 1.2,
+  "legenda": { "destaque": "cor", "tamanho": 64, "palavrasPorBloco": 3, "caixaAlta": false },
+  "animacao": "fluida",
+  "cinema": true,
+  "sombra": 0.55,
+  "transicao": "painel",
+  "fundoDoPainel": "liso"
+}

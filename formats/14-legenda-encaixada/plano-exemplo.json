@@ -1,0 +1,227 @@
+{
+ "formato": "14-legenda-encaixada",
+ "estilo": "editai",
+ "titulo": "Sites de cinema com o Claude",
+ "rosto": {
+  "topo": 610,
+  "queixo": 1425,
+  "centro": 530
+ },
+ "correcoes": {
+  "1": "Claude",
+  "57": "Claude,",
+  "73": "IA,",
+  "96": "Claude",
+  "108": "IA.",
+  "23": "30",
+  "24": "designs",
+  "30": "em",
+  "36": "seu",
+  "37": "agente",
+  "38": "",
+  "39": "",
+  "105": "outro",
+  "106": "agente"
+ },
+ "destaques": [
+  90,
+  114,
+  116
+ ],
+ "frases": [
+  {
+   "de": 0,
+   "ate": 5,
+   "forte": 5,
+   "lugar": "cima"
+  },
+  {
+   "de": 6,
+   "ate": 9,
+   "forte": 6,
+   "lugar": "cima"
+  },
+  {
+   "de": 15,
+   "ate": 18,
+   "forte": 18,
+   "lugar": "cima"
+  },
+  {
+   "de": 19,
+   "ate": 26,
+   "forte": 23,
+   "lugar": "cima"
+  },
+  {
+   "de": 27,
+   "ate": 33,
+   "forte": 29,
+   "lugar": "baixo"
+  },
+  {
+   "de": 40,
+   "ate": 44,
+   "forte": 44,
+   "lugar": "cima"
+  },
+  {
+   "de": 49,
+   "ate": 51,
+   "forte": 51,
+   "lugar": "cima"
+  },
+  {
+   "de": 52,
+   "ate": 57,
+   "forte": 53,
+   "lugar": "cima"
+  },
+  {
+   "de": 65,
+   "ate": 69,
+   "forte": 69,
+   "lugar": "cima"
+  },
+  {
+   "de": 70,
+   "ate": 73,
+   "forte": 73,
+   "lugar": "cima"
+  },
+  {
+   "de": 78,
+   "ate": 79,
+   "forte": 79,
+   "lugar": "cima"
+  },
+  {
+   "de": 80,
+   "ate": 82,
+   "forte": 82,
+   "lugar": "cima"
+  },
+  {
+   "de": 91,
+   "ate": 93,
+   "forte": 93,
+   "lugar": "baixo"
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "aberta"
+  },
+  {
+   "de": 6,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 10,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 15,
+   "tipo": "aberta"
+  },
+  {
+   "de": 19,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 27,
+   "tipo": "rosto"
+  },
+  {
+   "de": 34,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 40,
+   "tipo": "aberta"
+  },
+  {
+   "de": 45,
+   "tipo": "rosto"
+  },
+  {
+   "de": 49,
+   "tipo": "aberta"
+  },
+  {
+   "de": 52,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 58,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 65,
+   "tipo": "aberta"
+  },
+  {
+   "de": 70,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 74,
+   "tipo": "rosto"
+  },
+  {
+   "de": 78,
+   "tipo": "aberta"
+  },
+  {
+   "de": 80,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 83,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 87,
+   "tipo": "aberta",
+   "atras": {
+    "texto": "GRATUITO",
+    "em": 90,
+    "repete": true
+   }
+  },
+  {
+   "de": 94,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 102,
+   "tipo": "rosto"
+  },
+  {
+   "de": 110,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 114,
+    "comente": {
+     "texto": "DESIGN",
+     "em": 116
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "titulo": "Reels de carrossel",
+ "formato": "10-reels-de-carrossel",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 11,
+ "dados": {
+  "capa": {
+   "n": 3,
+   "linhas": [
+    "sinais de que",
+    "seu perfil",
+    "afasta cliente"
+   ]
+  },
+  "arraste": "ARRASTE",
+  "sinal": "SINAL",
+  "itens": [
+   {
+    "titulo": [
+     "Bio que não diz",
+     "o que você faz"
+    ],
+    "cena": "perfil"
+   },
+   {
+    "titulo": [
+     "Destaques",
+     "vazios"
+    ],
+    "cena": "destaques",
+    "nomes": [
+     "Sobre",
+     "Serviços",
+     "Dúvidas"
+    ]
+   },
+   {
+    "titulo": [
+     "Nenhum vídeo",
+     "fixado"
+    ],
+    "cena": "fixado",
+    "risco": true
+   }
+  ]
+ },
+ "momentos": {
+  "play": "1.06s",
+  "abre": "1.58s",
+  "itens": [
+   "2.76s",
+   "5.14s",
+   "7.6s"
+  ],
+  "detalhe": [
+   [
+    "3.55s",
+    "4.1s"
+   ],
+   [
+    "5.7s",
+    "6.05s",
+    "6.35s"
+   ],
+   [
+    "8.35s"
+   ]
+  ],
+  "fecha": "9.58s"
+ },
+ "legendas": []
+}

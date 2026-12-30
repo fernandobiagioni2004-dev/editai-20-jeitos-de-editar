@@ -1,0 +1,73 @@
+{
+ "titulo": "Antes e depois",
+ "formato": "04-antes-e-depois",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10,
+ "dados": {
+  "rotulos": [
+   "ANTES",
+   "DEPOIS"
+  ]
+ },
+ "momentos": {
+  "revela": "1.82s",
+  "termina": "3.8s",
+  "acende": "5.15s",
+  "compara": "6.35s",
+  "volta": "8.56s"
+ },
+ "legendas": [
+  {
+   "texto": "Estava assim.",
+   "t": [
+    0.5,
+    0.8
+   ],
+   "fim": 1.57
+  },
+  {
+   "texto": "Mesmo ângulo,",
+   "t": [
+    1.77,
+    2.1
+   ],
+   "fim": 2.75
+  },
+  {
+   "texto": "mesma *sala.*",
+   "t": [
+    2.78,
+    3.1
+   ],
+   "fim": 3.75
+  },
+  {
+   "texto": "E ficou [assim.]",
+   "t": [
+    4.57,
+    4.75,
+    5.13
+   ],
+   "fim": 5.75
+  },
+  {
+   "texto": "Lado a lado:",
+   "t": [
+    6.37,
+    6.57,
+    6.7
+   ],
+   "fim": 7.35
+  },
+  {
+   "texto": "antes e [depois].",
+   "t": [
+    7.37,
+    7.6,
+    7.75
+   ],
+   "fim": 8.55
+  }
+ ]
+}

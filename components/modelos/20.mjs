@@ -1,0 +1,36 @@
+// 20 Cards em órbita: os posts giram em volta da pessoa, juntam, abrem em leque e um é escolhido.
+// dados: { cards:[até 6 { tipo:"texto|numero|lista|foto|frase|grafico", selo, numero, linhas[] }], leque: ordem dos cards, escolhido: índice }
+// momentos: entra, giros (lista), junta, abre, pega, fecha, volta
+export default function orbita({ d, m, D, P, esc }) {
+  const n = d.cards.length, li = (l) => (l || []).map(esc).join("<br>"), mono = (t) => `<div class="abs mono" style="left:12px;top:12px;font-size:8.500px;letter-spacing:.12em;line-height:12px">${t}</div>`;
+  const C = {
+    texto: (c) => `<div class="cd" style="background:#f4f0ec;color:#141211">${mono(`<i style="display:inline-block;width:6px;height:6px;background:#141211;margin-right:5px"></i>${esc(c.selo || "")}`)}<div class="abs" style="left:13px;top:31px;font:600 27px/26.500px var(--fd);letter-spacing:-.05em">${li(c.linhas)}</div><i class="abs" style="left:13px;bottom:14px;width:34px;height:5px;border-radius:3px;background:var(--cor)"></i><i class="abs" style="left:53px;bottom:14px;width:48px;height:5px;border-radius:3px;background:#d3ccc6"></i></div>`,
+    numero: (c) => `<div class="cd" style="background:#0c0b0a;color:var(--papel)">${mono(esc(c.selo || ""))}<div class="abs" style="left:7px;top:17px;font:700 91px/104px var(--fd);letter-spacing:-.07em;color:var(--cor)">${esc(c.numero)}</div><div class="abs" style="left:13px;top:125px;font:600 15px/16.500px var(--fd);letter-spacing:-.035em">${li(c.linhas)}</div></div>`,
+    lista: (c) => `<div class="cd" style="background:#f4f0ec;color:#141211"><div class="abs" style="left:13px;top:14px;font:600 19.500px/20px var(--fd);letter-spacing:-.045em">${li(c.linhas)}</div><svg class="abs" style="left:13px;top:70px" width="112" height="90">${[0, 1, 2].map((i) => `<rect x="${i === 2 ? 1 : 0}" y="${i * 29 + (i === 2 ? 1 : 0)}" width="${i === 2 ? 15 : 17}" height="${i === 2 ? 15 : 17}" rx="4" fill="${i === 2 ? "none" : "var(--cor)"}" ${i === 2 ? 'stroke="#141211" stroke-width="1.800"' : ""}/>${i < 2 ? `<path d="M4.500 ${i * 29 + 8.5}l3 3 5.500-6" stroke="#141211" stroke-width="2" fill="none"/>` : ""}<rect x="25" y="${i * 29 + 5}" width="${[76, 60, 69][i]}" height="7" rx="3.500" fill="${i === 2 ? "#bdb5ae" : "#2a2523"}"/>`).join("")}</svg></div>`,
+    foto: () => `<div class="cd" style="background:radial-gradient(90px 90px at 64% 31%,#8a5a3c,#3a251a 60%,#20150f)"><svg class="abs" style="left:0;top:0" width="137" height="171"><circle cx="87" cy="52" r="18.500" fill="#ffd9b8"/><path d="M0 122Q30 108 62 122T137 120V171H0Z" fill="#241811"/><path d="M0 142Q50 126 137 146V171H0Z" fill="#140e0a"/><rect x="13" y="145" width="62" height="5" rx="2.500" fill="#f2e9e2"/><rect x="13" y="155" width="40" height="4" rx="2" fill="#a0958c"/></svg></div>`,
+    frase: (c) => `<div class="cd" style="background:var(--cor);color:var(--sobre)"><svg class="abs" style="left:13px;top:11px" width="34" height="24" fill="currentColor"><path d="M14 0Q9 2 9 9H14V22H0V10Q0 2 12 0zM32 0Q27 2 27 9H32V22H18V10Q18 2 30 0z"/></svg><div class="abs" style="left:13px;top:74px;font:600 20px/23px var(--fd);letter-spacing:-.045em;white-space:nowrap">${li(c.linhas)}</div><i class="abs" style="left:13px;bottom:16px;width:28px;height:4px;border-radius:2px;background:var(--sobre)"></i></div>`,
+    grafico: () => `<div class="cd" style="background:#1d1d1e"><i class="abs" style="left:13px;top:15px;width:80px;height:7px;border-radius:4px;background:#f4f0ec"></i><i class="abs" style="left:13px;top:28px;width:53px;height:6px;border-radius:3px;background:#5f5c5a"></i>${[35, 53, 43, 68, 90].map((h, i) => `<i class="abs" style="left:${13 + i * 23}px;bottom:19px;width:17px;height:${h}px;border-radius:3px 3px 0 0;background:${i === 4 ? "var(--cor)" : "#4b4847"}"></i>`).join("")}</div>`,
+  };
+  const sol = d.escolhido, pos = d.cards.map((_, i) => d.leque.indexOf(i));
+  return {
+    css: `.ok{position:absolute;left:0;top:0;width:137px;height:171px;margin:-85.500px 0 0 -68.500px}.cd{position:absolute;inset:0;border-radius:11px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 10px 22px rgba(0,0,0,.42)}#p{z-index:10}#ot{z-index:2}#of{z-index:11}#bo{position:absolute;inset:-3px;border-radius:14px;border:4px solid var(--cor);box-shadow:0 0 26px color-mix(in srgb,var(--cor) 45%,transparent)}`,
+    html: `<svg class="abs" id="ot" style="left:0;top:0" width="720" height="1280"><path id="o1" pathLength="1" d="M90 672A270 187 0 0 1 630 672" fill="none" stroke="var(--cor)" stroke-width="2" opacity=".75"/></svg>${P("p", { topo: 502, queixo: 886 })}<svg class="abs" id="of" style="left:0;top:0" width="720" height="1280"><path id="o2" d="M630 672A270 187 0 0 1 90 672" fill="none" stroke="var(--cor)" stroke-width="2" opacity=".75"/></svg>
+${d.cards.map((c, i) => `<div data-layout-allow-occlusion class="ok" id="k${i}">${C[c.tipo](c)}${i === sol ? '<div id="bo"></div>' : ""}</div>`).join("")}`,
+    js: `entra("#p",.12);gsap.set("#bo",{opacity:0});gsap.set(["#ot","#of"],{opacity:0});
+const N=${n},POS=${JSON.stringify(pos)},SOL=${sol},o={g:0,l:0,p:0,z:0},E=Array.from({length:N},()=>({v:0,e:0})),mix=(a,b,t)=>a+(b-a)*t,rad=Math.PI/180;
+const desenha=()=>{for(let i=0;i<N;i++){const a=(60+i*360/N-o.g)*rad,s=Math.sin(a),e=E[i].e,f=(POS[i]-(N-1)/2)*(60/Math.max(1,N-1))*o.l,r=f*rad,ps=i===SOL?o.p:0;
+let x=mix(360+270*Math.cos(a),358+460*Math.sin(r),e),y=mix(672+187*s,369+460*(1-Math.cos(r)),e),k=mix(.815+.215*s,1.13,e),b=mix(s<-.2?.5:s<.2?.92:1,i===SOL?1:1-.42*o.p,e),ro=mix(0,f,e)+Math.sin(e*Math.PI)*(i%2?14:-14);
+x=mix(x,363,ps);y=mix(y,291,ps);k=mix(k,1.39,ps);ro=mix(ro,0,ps);
+gsap.set("#k"+i,{x,y,scale:k*mix(.3,1,E[i].v),rotation:ro,opacity:E[i].v,filter:"brightness("+b.toFixed(3)+")",zIndex:ps>.05?26:e>.5?(o.l>.02?22-Math.abs(POS[i]-POS[SOL]):i===SOL?22:15+i):s<-.02?4:12+Math.round(s*4)})}};
+for(let i=0;i<N;i++)tl.to(E[i],{onUpdate:desenha,v:1,duration:.32,ease:"back.out(1.500)"},${m.entra}+[0,.2,.17,.12,.09,.05][i%6]);tl.to(["#ot","#of"],{opacity:1,duration:.3},${m.entra + .3});
+${m.giros.map((t, i) => `tl.to(o,{onUpdate:desenha,g:${(i + 1) * 60},duration:.4,ease:"power2.inOut"},${t});`).join("")}
+for(let i=0;i<N;i++)tl.to(E[i],{onUpdate:desenha,e:1,duration:.38,ease:"power2.inOut"},${m.junta}+[.18,.06,.1,.14,0,.12][i%6]);tl.to(["#ot","#of"],{opacity:0,duration:.25},${m.junta});
+tl.to(o,{onUpdate:desenha,l:1,duration:.42,ease:"back.out(1.200)"},${m.abre});tl.to(o,{onUpdate:desenha,p:1,duration:.38,ease:"power3.inOut"},${m.pega});tl.to("#bo",{opacity:1,duration:.15},${m.pega + .35});
+tl.to("#bo",{opacity:0,duration:.12},${m.fecha});tl.to(o,{onUpdate:desenha,p:0,duration:.25,ease:"power2.inOut"},${m.fecha});tl.to(o,{onUpdate:desenha,l:0,duration:.28,ease:"power3.inOut"},${m.fecha + .08});
+tl.set(o,{g:0},${m.fecha + .4});for(let i=0;i<N;i++)tl.to(E[i],{onUpdate:desenha,e:0,duration:.42,ease:"power2.inOut"},${m.volta}+[.12,.04,.02,0,.08,.06][i%6]);tl.to(["#ot","#of"],{opacity:1,duration:.3},${m.volta + .35});
+desenha();`,
+    sons: [[m.entra, "pop"], ...m.giros.map((t) => [t, "passagem"]), [m.junta, "passagem"], [m.abre, "passagem"], [m.pega + .3, "pop"], [m.volta, "passagem"]],
+  };
+}
+orbita.momentos = ["entra", "giros", "junta", "abre", "pega", "fecha", "volta"];
+orbita.cenario = { luz: "b", brilho: .95 };

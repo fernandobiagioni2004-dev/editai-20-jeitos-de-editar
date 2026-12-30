@@ -1,0 +1,130 @@
+{
+ "titulo": "Reels de negócio",
+ "formato": "13-reels-de-negocio",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10.2,
+ "dados": {
+  "jornada": {
+   "titulo": "JORNADA DO CLIENTE",
+   "passos": [
+    "Viu",
+    "Confiou",
+    "Chamou"
+   ]
+  },
+  "palavra": "CONFIANÇA",
+  "convite": {
+   "titulo": [
+    "Fale com",
+    "a gente"
+   ],
+   "mensagem": "Oi! Quero um orçamento."
+  }
+ },
+ "momentos": {
+  "painel": "2.18s",
+  "passos": [
+   "2.68s",
+   "3.12s",
+   "4.0s"
+  ],
+  "rosto": "4.78s",
+  "palavra": "5.83s",
+  "convite": "6.75s",
+  "mensagem": "7.63s",
+  "fim": "8.58s"
+ },
+ "legendas": [
+  {
+   "texto": "Seu cliente",
+   "t": [
+    0.43,
+    0.67
+   ],
+   "fim": 1.2
+  },
+  {
+   "texto": "decide *rápido.*",
+   "t": [
+    1.23,
+    1.57
+   ],
+   "fim": 2.17
+  },
+  {
+   "texto": "Ele te viu,",
+   "t": [
+    2.35,
+    2.5,
+    2.62
+   ],
+   "fim": 2.97,
+   "lugar": {
+    "y": 692
+   }
+  },
+  {
+   "texto": "confiou",
+   "t": [
+    3.1
+   ],
+   "fim": 3.75,
+   "lugar": {
+    "y": 692
+   }
+  },
+  {
+   "texto": "e [chamou].",
+   "t": [
+    3.8,
+    4.0
+   ],
+   "fim": 4.75,
+   "lugar": {
+    "y": 692
+   }
+  },
+  {
+   "texto": "O que vende",
+   "t": [
+    4.8,
+    5.0,
+    5.2
+   ],
+   "fim": 5.53
+  },
+  {
+   "texto": "é [confiança].",
+   "t": [
+    5.57,
+    5.83
+   ],
+   "fim": 6.67
+  },
+  {
+   "texto": "Facilite o",
+   "t": [
+    6.83,
+    7.2
+   ],
+   "fim": 7.57
+  },
+  {
+   "texto": "[contato].",
+   "t": [
+    7.6
+   ],
+   "fim": 8.5
+  },
+  {
+   "texto": "Me *chama* aqui.",
+   "t": [
+    8.73,
+    8.9,
+    9.1
+   ],
+   "fim": 9.57
+  }
+ ]
+}

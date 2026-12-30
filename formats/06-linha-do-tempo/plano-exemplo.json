@@ -1,0 +1,270 @@
+{
+ "formato": "06-linha-do-tempo",
+ "estilo": "editai",
+ "titulo": "7 certificados, um por dia",
+ "rosto": {
+  "topo": 715,
+  "queixo": 1390,
+  "centro": 540
+ },
+ "correcoes": {
+  "174": "Claude",
+  "51": "à IA",
+  "69": "vem",
+  "70": "a",
+  "71": "IA",
+  "93": "Fluency,",
+  "183": "insano",
+  "231": ""
+ },
+ "destaques": [
+  16,
+  45,
+  59,
+  62,
+  77,
+  83,
+  88,
+  120,
+  138,
+  153,
+  213,
+  214,
+  215,
+  228,
+  230
+ ],
+ "fixos": [
+  {
+   "de": 44,
+   "ate": 222,
+   "tipo": "trilha",
+   "itens": [
+    {
+     "quando": "Dia 1",
+     "texto": "Introdução à IA",
+     "detalhe": "Google, 1 hora",
+     "em": 45
+    },
+    {
+     "quando": "Dia 2",
+     "texto": "IA generativa",
+     "detalhe": "Databricks, 4 vídeos",
+     "em": 70
+    },
+    {
+     "quando": "Dia 3",
+     "texto": "AI Fluency",
+     "detalhe": "Anthropic, 3 a 4 horas",
+     "em": 92
+    },
+    {
+     "quando": "Dia 4",
+     "texto": "Machine Learning",
+     "detalhe": "Kaggle, 3 horas",
+     "em": 120
+    },
+    {
+     "quando": "Dia 5",
+     "texto": "Claude Code in Action",
+     "detalhe": "1 hora de vídeo",
+     "em": 138
+    },
+    {
+     "quando": "Dia 6",
+     "texto": "Claude API",
+     "detalhe": "9 horas de curso",
+     "em": 153
+    },
+    {
+     "quando": "Dia 7",
+     "texto": "Curso de MCP",
+     "detalhe": "Hugging Face",
+     "em": 189
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "atras": {
+    "texto": "DE GRAÇA",
+    "em": 7
+   }
+  },
+  {
+   "de": 15,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "dado",
+    "valor": 7,
+    "texto": "certificados, um por dia",
+    "em": 16
+   }
+  },
+  {
+   "de": 24,
+   "tipo": "rosto",
+   "zoom": true,
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "Do mais fácil ao mais difícil",
+      "icone": "grafico",
+      "em": 30
+     }
+    ]
+   }
+  },
+  {
+   "de": 44,
+   "tipo": "aberta"
+  },
+  {
+   "de": 54,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "Dia 1",
+    "itens": [
+     {
+      "texto": "1 hora",
+      "icone": "relogio",
+      "em": 55
+     },
+     {
+      "texto": "Sem código",
+      "icone": "check",
+      "em": 59
+     },
+     {
+      "texto": "Ganha um selo",
+      "icone": "escudo",
+      "em": 62
+     }
+    ]
+   }
+  },
+  {
+   "de": 68,
+   "tipo": "aberta"
+  },
+  {
+   "de": 75,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Dia 2",
+    "itens": [
+     {
+      "texto": "4 vídeos",
+      "icone": "video",
+      "em": 77
+     },
+     {
+      "texto": "Quiz",
+      "icone": "chat",
+      "em": 83
+     },
+     {
+      "texto": "Selo",
+      "icone": "escudo",
+      "em": 88
+     }
+    ]
+   }
+  },
+  {
+   "de": 89,
+   "tipo": "aberta"
+  },
+  {
+   "de": 105,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 116,
+   "tipo": "aberta"
+  },
+  {
+   "de": 129,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 136,
+   "tipo": "aberta"
+  },
+  {
+   "de": 151,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 158,
+   "tipo": "aberta"
+  },
+  {
+   "de": 168,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 180,
+   "tipo": "aberta"
+  },
+  {
+   "de": 194,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 203,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Para ganhar o 7º",
+    "itens": [
+     {
+      "texto": "Projeto",
+      "icone": "ferramentas",
+      "em": 213
+     },
+     {
+      "texto": "Inteiro",
+      "icone": "tarefas",
+      "em": 214
+     },
+     {
+      "texto": "Funcionando",
+      "icone": "check",
+      "em": 215
+     }
+    ]
+   }
+  },
+  {
+   "de": 216,
+   "tipo": "aberta"
+  },
+  {
+   "de": 223,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 228,
+    "comente": {
+     "texto": "CURSO",
+     "em": 230
+    }
+   }
+  }
+ ]
+}

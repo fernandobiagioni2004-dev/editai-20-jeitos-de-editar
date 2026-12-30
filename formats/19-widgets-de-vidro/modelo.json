@@ -1,0 +1,102 @@
+{
+ "titulo": "Widgets de vidro",
+ "formato": "19-widgets-de-vidro",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10.6,
+ "dados": {
+  "linha": {
+   "titulo": "Pedidos na semana",
+   "valor": 128
+  },
+  "barras": {
+   "titulo": "Ticket médio",
+   "antes": "R$",
+   "valor": 240
+  },
+  "anel": {
+   "titulo": [
+    "Clientes",
+    "que voltam"
+   ],
+   "valor": 46,
+   "meta": 60
+  }
+ },
+ "momentos": {
+  "linha": "0.6s",
+  "barras": "2.82s",
+  "anel": "5.5s",
+  "destaque": "8.13s",
+  "sai": "9.45s"
+ },
+ "legendas": [
+  {
+   "texto": "Pedidos na semana:",
+   "t": [
+    0.57,
+    0.8,
+    0.97
+   ],
+   "fim": 1.4
+  },
+  {
+   "texto": "chegaram a *128.*",
+   "t": [
+    1.43,
+    1.87,
+    2.13
+   ],
+   "fim": 2.7
+  },
+  {
+   "texto": "Ticket médio",
+   "t": [
+    2.87,
+    3.17
+   ],
+   "fim": 3.6
+  },
+  {
+   "texto": "de [R$ 240].",
+   "t": [
+    3.65,
+    4.23
+   ],
+   "fim": 5.07
+  },
+  {
+   "texto": "E os clientes",
+   "t": [
+    5.27,
+    5.43,
+    5.6
+   ],
+   "fim": 6.1
+  },
+  {
+   "texto": "*voltam* a comprar.",
+   "t": [
+    6.17,
+    6.43,
+    6.63
+   ],
+   "fim": 7.3
+  },
+  {
+   "texto": "O destaque:",
+   "t": [
+    7.43,
+    7.6
+   ],
+   "fim": 8.1
+  },
+  {
+   "texto": "[128 pedidos.]",
+   "t": [
+    8.17
+   ],
+   "fim": 9.4
+  }
+ ]
+}

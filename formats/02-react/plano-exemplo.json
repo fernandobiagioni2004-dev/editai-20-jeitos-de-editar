@@ -1,0 +1,88 @@
+{
+ "formato": "02-react",
+ "estilo": "editai",
+ "titulo": "React: a câmera de dez mil",
+ "rosto": {
+  "topo": 640,
+  "queixo": 1330,
+  "centro": 540
+ },
+ "correcoes": {
+  "5": "Olha",
+  "6": "",
+  "7": "isso.",
+  "8": "Pausa!",
+  "10": "de dez",
+  "11": "mil?",
+  "25": "existe."
+ },
+ "destaques": [
+  4,
+  8,
+  11,
+  23,
+  36,
+  40,
+  47
+ ],
+ "comentado": {
+  "arquivo": "assets/comentado.mp4",
+  "palavras": "palavras-comentado.json",
+  "centro": 985,
+  "correcoes": {
+   "10": "de dez",
+   "11": "mil reais.",
+   "12": "Depois,",
+   "15": "cenário"
+  },
+  "tocar": [
+   {
+    "depois": 7,
+    "de": 0.2,
+    "ate": 5.3
+   },
+   {
+    "depois": 22,
+    "de": 5.45,
+    "ate": 8.25
+   },
+   {
+    "depois": 32,
+    "de": 8.4,
+    "ate": 11.7
+   }
+  ]
+ },
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "reacao"
+  },
+  {
+   "de": 8,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 12,
+   "tipo": "reacao"
+  },
+  {
+   "de": 23,
+   "tipo": "rosto"
+  },
+  {
+   "de": 28,
+   "tipo": "reacao"
+  },
+  {
+   "de": 33,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 44,
+   "tipo": "rosto"
+  }
+ ]
+}

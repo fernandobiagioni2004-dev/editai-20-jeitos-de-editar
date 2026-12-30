@@ -1,0 +1,164 @@
+{
+ "titulo": "Cards em órbita",
+ "formato": "20-cards-em-orbita",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10.5,
+ "dados": {
+  "cards": [
+   {
+    "tipo": "texto",
+    "selo": "ROTEIRO",
+    "linhas": [
+     "Grave",
+     "antes,",
+     "edite",
+     "depois."
+    ]
+   },
+   {
+    "tipo": "numero",
+    "selo": "DICA",
+    "numero": "07",
+    "linhas": [
+     "Grave perto",
+     "da janela."
+    ]
+   },
+   {
+    "tipo": "lista",
+    "linhas": [
+     "Antes de",
+     "gravar:"
+    ]
+   },
+   {
+    "tipo": "foto"
+   },
+   {
+    "tipo": "frase",
+    "linhas": [
+     "Você grava.",
+     "A IA edita."
+    ]
+   },
+   {
+    "tipo": "grafico"
+   }
+  ],
+  "leque": [
+   1,
+   2,
+   5,
+   0,
+   3,
+   4
+  ],
+  "escolhido": 0
+ },
+ "momentos": {
+  "entra": "0.42s",
+  "giros": [
+   "1.3s",
+   "2.5s",
+   "3.68s"
+  ],
+  "junta": "4.97s",
+  "abre": "6.2s",
+  "pega": "7.4s",
+  "fecha": "8.6s",
+  "volta": "9.2s"
+ },
+ "legendas": [
+  {
+   "texto": "Tudo isso aqui",
+   "t": [
+    0.53,
+    0.73,
+    0.9
+   ],
+   "fim": 1.3
+  },
+  {
+   "texto": "saiu do *mesmo* método.",
+   "t": [
+    1.33,
+    1.5,
+    1.67,
+    1.83
+   ],
+   "fim": 2.35
+  },
+  {
+   "texto": "Seis posts,",
+   "t": [
+    2.37,
+    2.67
+   ],
+   "fim": 3.2
+  },
+  {
+   "texto": "seis [formatos].",
+   "t": [
+    3.23,
+    3.5
+   ],
+   "fim": 4.1
+  },
+  {
+   "texto": "Na hora de postar,",
+   "t": [
+    4.13,
+    4.27,
+    4.4,
+    4.53
+   ],
+   "fim": 4.95
+  },
+  {
+   "texto": "você junta tudo,",
+   "t": [
+    4.97,
+    5.3,
+    5.5
+   ],
+   "fim": 5.8
+  },
+  {
+   "texto": "abre o *leque*",
+   "t": [
+    5.83,
+    6.07,
+    6.23
+   ],
+   "fim": 6.7
+  },
+  {
+   "texto": "e escolhe o [melhor].",
+   "t": [
+    6.73,
+    6.93,
+    7.27,
+    7.47
+   ],
+   "fim": 8.07
+  },
+  {
+   "texto": "O resto volta",
+   "t": [
+    8.53,
+    8.67,
+    8.87
+   ],
+   "fim": 9.3
+  },
+  {
+   "texto": "pra *órbita.*",
+   "t": [
+    9.33,
+    9.57
+   ],
+   "fim": 10.0
+  }
+ ]
+}

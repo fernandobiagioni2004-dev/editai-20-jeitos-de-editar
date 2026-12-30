@@ -1,0 +1,190 @@
+{
+ "formato": "15-zoom-na-palavra",
+ "estilo": "editai",
+ "titulo": "Modo Deus do Claude",
+ "rosto": {
+  "topo": 780,
+  "queixo": 1365,
+  "centro": 575
+ },
+ "correcoes": {
+  "8": "Claude,",
+  "29": "IA",
+  "142": "Claude",
+  "129": "da",
+  "130": "Anthropic",
+  "146": "",
+  "147": "guia"
+ },
+ "destaques": [
+  5,
+  31,
+  35,
+  41,
+  47,
+  54,
+  59,
+  69,
+  91,
+  100,
+  138,
+  145
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 5,
+     "ate": 8,
+     "forca": 1
+    },
+    {
+     "em": 16,
+     "ate": 18,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 19,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 31,
+     "ate": 32,
+     "forca": 1
+    },
+    {
+     "em": 35,
+     "ate": 36,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 37,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 41,
+     "ate": 44,
+     "forca": 1
+    },
+    {
+     "em": 47,
+     "ate": 52,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 53,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 54,
+     "ate": 57,
+     "forca": 1
+    },
+    {
+     "em": 59,
+     "ate": 62,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 65,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 69,
+     "ate": 73,
+     "forca": 1
+    },
+    {
+     "em": 77,
+     "ate": 80,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 81,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 86,
+     "ate": 88,
+     "forca": 1
+    },
+    {
+     "em": 91,
+     "ate": 93,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 94,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 100,
+     "ate": 102,
+     "forca": 1
+    },
+    {
+     "em": 108,
+     "ate": 110,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 111,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 113,
+     "ate": 116,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 117,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 120,
+     "ate": 120,
+     "forca": 1
+    },
+    {
+     "em": 126,
+     "ate": 130,
+     "forca": 2
+    }
+   ]
+  },
+  {
+   "de": 135,
+   "tipo": "aberta",
+   "zooms": [
+    {
+     "em": 138,
+     "ate": 139,
+     "forca": 1
+    },
+    {
+     "em": 145,
+     "ate": 148,
+     "forca": 2
+    }
+   ]
+  }
+ ]
+}

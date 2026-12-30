@@ -1,0 +1,289 @@
+{
+ "formato": "07-checklist",
+ "estilo": "editai",
+ "titulo": "Claude em um fim de semana",
+ "rosto": {
+  "topo": 695,
+  "queixo": 1400,
+  "centro": 555
+ },
+ "correcoes": {
+  "23": "Me",
+  "61": "respondendo.",
+  "84": "Colocar",
+  "94": "só.",
+  "126": "crie",
+  "142": "pessoal.",
+  "193": "Conecte",
+  "206": "Claude.",
+  "237": "Instala",
+  "253": "real.",
+  "285": "setup",
+  "286": ""
+ },
+ "destaques": [
+  49,
+  93,
+  106,
+  112,
+  118,
+  127,
+  132,
+  136,
+  141,
+  168,
+  183,
+  239,
+  259,
+  268,
+  282,
+  284
+ ],
+ "fixos": [
+  {
+   "de": 17,
+   "ate": 269,
+   "tipo": "marcador",
+   "titulo": "Seu fim de semana",
+   "itens": [
+    {
+     "texto": "Documento Sobre mim",
+     "em": 49
+    },
+    {
+     "texto": "Tudo em uma pasta",
+     "em": 93
+    },
+    {
+     "texto": "Projetos separados",
+     "em": 127
+    },
+    {
+     "texto": "Apps conectados",
+     "em": 195
+    },
+    {
+     "texto": "Uma skill na rotina",
+     "em": 239
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "1 fim de semana",
+      "icone": "calendario",
+      "em": 3
+     }
+    ]
+   }
+  },
+  {
+   "de": 17,
+   "tipo": "aberta"
+  },
+  {
+   "de": 23,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "conversa",
+    "titulo": "Peça ao Claude",
+    "itens": [
+     {
+      "de": "pessoa",
+      "texto": "Me faz 50 perguntas sobre o meu trabalho",
+      "em": 25
+     }
+    ]
+   }
+  },
+  {
+   "de": 42,
+   "tipo": "aberta"
+  },
+  {
+   "de": 52,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 62,
+   "tipo": "aberta"
+  },
+  {
+   "de": 81,
+   "tipo": "aberta"
+  },
+  {
+   "de": 95,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 102,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Em cada tarefa",
+    "itens": [
+     {
+      "texto": "Tarefa",
+      "icone": "tarefas",
+      "em": 106
+     },
+     {
+      "texto": "Arquivos",
+      "icone": "documento",
+      "em": 112
+     },
+     {
+      "texto": "Claude",
+      "icone": "ia",
+      "em": 118
+     }
+    ]
+   }
+  },
+  {
+   "de": 123,
+   "tipo": "aberta"
+  },
+  {
+   "de": 129,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Um projeto para cada",
+    "itens": [
+     {
+      "texto": "Trabalho",
+      "icone": "grafico",
+      "em": 132
+     },
+     {
+      "texto": "Negócio",
+      "icone": "dinheiro",
+      "em": 136
+     },
+     {
+      "texto": "Vida pessoal",
+      "icone": "casa",
+      "em": 141
+     }
+    ]
+   }
+  },
+  {
+   "de": 143,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 156,
+   "tipo": "aberta"
+  },
+  {
+   "de": 161,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "O truque",
+    "itens": [
+     {
+      "texto": "Sobre mim",
+      "icone": "pessoa",
+      "em": 168
+     },
+     {
+      "texto": "Cada projeto",
+      "icone": "documento",
+      "em": 171
+     },
+     {
+      "texto": "Contexto",
+      "icone": "ia",
+      "em": 183
+     }
+    ]
+   }
+  },
+  {
+   "de": 191,
+   "tipo": "aberta"
+  },
+  {
+   "de": 207,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "conversa",
+    "titulo": "Depois é só pedir",
+    "itens": [
+     {
+      "de": "pessoa",
+      "texto": "Acha o documento que eu preciso",
+      "em": 219
+     }
+    ]
+   }
+  },
+  {
+   "de": 232,
+   "tipo": "aberta"
+  },
+  {
+   "de": 240,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 254,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Exemplo",
+    "itens": [
+     {
+      "texto": "Anotações",
+      "icone": "documento",
+      "em": 259
+     },
+     {
+      "texto": "Skill",
+      "icone": "ferramentas",
+      "em": 264
+     },
+     {
+      "texto": "Deck",
+      "icone": "video",
+      "em": 268
+     }
+    ]
+   }
+  },
+  {
+   "de": 270,
+   "tipo": "rosto"
+  },
+  {
+   "de": 278,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 282,
+    "comente": {
+     "texto": "SETUP",
+     "em": 284
+    }
+   }
+  }
+ ]
+}

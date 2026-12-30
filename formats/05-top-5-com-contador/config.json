@@ -1,0 +1,9 @@
+{
+  "nome": "Top 5 com Contador",
+  "numero": 5,
+  "zoom": 1.14,
+  "barraDeProgresso": false,
+  "efeitosSonoros": 0.5,
+  "musica": "",
+  "volumeMusica": 0.1
+}

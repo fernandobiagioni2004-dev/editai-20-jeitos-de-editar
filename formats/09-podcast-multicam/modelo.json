@@ -1,0 +1,106 @@
+{
+ "titulo": "Podcast multicâmera",
+ "formato": "09-podcast-multicam",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10.4,
+ "dados": {
+  "cenas": [
+   "aberta",
+   "1",
+   "2",
+   "1p",
+   "aberta"
+  ],
+  "inicio": "00:24:13:07"
+ },
+ "momentos": {
+  "cortes": [
+   "1.5s",
+   "4.0s",
+   "6.53s",
+   "7.92s"
+  ],
+  "noar": "0.72s",
+  "juntos": [
+   "7.95s",
+   "9.35s"
+  ]
+ },
+ "legendas": [
+  {
+   "texto": "Quanto tempo",
+   "t": [
+    1.57,
+    1.87
+   ],
+   "fim": 2.3
+  },
+  {
+   "texto": "você leva",
+   "t": [
+    2.33,
+    2.57
+   ],
+   "fim": 3.0
+  },
+  {
+   "texto": "pra editar?",
+   "t": [
+    3.03,
+    3.3
+   ],
+   "fim": 3.97
+  },
+  {
+   "texto": "Hoje?",
+   "t": [
+    4.0
+   ],
+   "fim": 4.6,
+   "quem": "ela",
+   "cor": "corv"
+  },
+  {
+   "texto": "Eu só peço",
+   "t": [
+    4.63,
+    4.83,
+    5.0
+   ],
+   "fim": 5.4,
+   "quem": "ela",
+   "cor": "corv"
+  },
+  {
+   "texto": "e [reviso].",
+   "t": [
+    5.47,
+    5.77
+   ],
+   "fim": 6.5,
+   "quem": "ela",
+   "cor": "corv"
+  },
+  {
+   "texto": "Sério?",
+   "t": [
+    6.57
+   ],
+   "fim": 7.8
+  },
+  {
+   "texto": "(risos)",
+   "t": [
+    8.0
+   ],
+   "fim": 9.4,
+   "cor": "medio",
+   "quem": "ela",
+   "lugar": {
+    "tam": 44,
+    "y": 990
+   }
+  }
+ ]
+}

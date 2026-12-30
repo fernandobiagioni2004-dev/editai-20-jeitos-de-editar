@@ -1,0 +1,49 @@
+{
+ "formato": "11-cortes-de-video-longo",
+ "estilo": "editai",
+ "titulo": "Uma pergunta boa vale por dez ideias",
+ "correcoes": {
+  "10": "Anote"
+ },
+ "destaques": [
+  1,
+  7,
+  12,
+  15,
+  20
+ ],
+ "fixos": [
+  {
+   "de": 0,
+   "tipo": "gancho",
+   "texto": "Uma pergunta boa vale por dez ideias",
+   "forte": "Uma pergunta boa"
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "inteira",
+   "zoom": false,
+   "alturaLegenda": 1480
+  },
+  {
+   "de": 4,
+   "tipo": "inteira",
+   "zoom": true,
+   "alturaLegenda": 1480
+  },
+  {
+   "de": 10,
+   "tipo": "inteira",
+   "zoom": false,
+   "alturaLegenda": 1480
+  },
+  {
+   "de": 14,
+   "tipo": "inteira",
+   "zoom": true,
+   "alturaLegenda": 1480
+  }
+ ]
+}

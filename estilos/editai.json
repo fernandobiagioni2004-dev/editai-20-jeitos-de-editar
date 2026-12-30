@@ -1,0 +1,13 @@
+{
+  "nome": "EditAI",
+  "descricao": "Escuro com uma cor quente. Tecnologia, negócios e educação.",
+  "cores": { "principal": "#ff6a00", "secundaria": "#ffd6b3", "fundo": "#0b0b0b", "superficie": "#1f1f1f", "texto": "#f3efea" },
+  "fontes": { "titulo": "StackSansHeadline-latin.woff2", "texto": "StackSansText-latin.woff2", "tecnica": "GeistMono-latin.woff2" },
+  "cantos": 1,
+  "legenda": { "destaque": "etiqueta", "tamanho": 66, "palavrasPorBloco": 3, "caixaAlta": false },
+  "animacao": "fluida",
+  "cinema": true,
+  "sombra": 0.5,
+  "transicao": "painel",
+  "fundoDoPainel": "brilho"
+}

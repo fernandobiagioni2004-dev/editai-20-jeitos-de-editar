@@ -1,0 +1,328 @@
+{
+ "formato": "13-reels-de-negocio",
+ "estilo": "pixelado",
+ "titulo": "Por favor e obrigado, em pixel",
+ "rosto": {
+  "topo": 600,
+  "queixo": 1390,
+  "centro": 540
+ },
+ "correcoes": {
+  "88": "e",
+  "211": "",
+  "104": "a",
+  "105": "IA,",
+  "205": "guia",
+  "74": "Sam"
+ },
+ "destaques": [
+  3,
+  6,
+  11,
+  16,
+  23,
+  31,
+  38,
+  43,
+  47,
+  52,
+  55,
+  60,
+  66,
+  69,
+  75,
+  82,
+  87,
+  89,
+  94,
+  103,
+  116,
+  119,
+  120,
+  122,
+  128,
+  134,
+  136,
+  138,
+  145,
+  149,
+  153,
+  161,
+  167,
+  172,
+  182,
+  186,
+  188,
+  195,
+  200,
+  205,
+  208,
+  212
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "digitando",
+    "texto": "Por favor, resume esse texto. Obrigado!",
+    "em": 2,
+    "ate": 6
+   }
+  },
+  {
+   "de": 9,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 12,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "desenho",
+    "sprite": "robo",
+    "texto": "Sua resposta piorando",
+    "etiqueta": "cuidado",
+    "em": 16
+   }
+  },
+  {
+   "de": 21,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "recorte",
+    "foto": "assets/estudo.jpg",
+    "texto": "PENN STATE, ESTADOS UNIDOS",
+    "em": 21,
+    "sprite": "livro"
+   }
+  },
+  {
+   "de": 30,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "quadradinhos",
+    "titulo": "Perguntas",
+    "valor": 50,
+    "em": 31
+   }
+  },
+  {
+   "de": 33,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "tirinha",
+    "titulo": "5 tons diferentes",
+    "itens": [
+     {
+      "sprite": "feliz",
+      "texto": "Mais educado",
+      "em": 43
+     },
+     {
+      "sprite": "bravo",
+      "texto": "Mais grosso",
+      "em": 47
+     }
+    ]
+   }
+  },
+  {
+   "de": 48,
+   "tipo": "rosto"
+  },
+  {
+   "de": 53,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "arena",
+    "titulo": "QUEM ACERTOU MAIS",
+    "vence": 1,
+    "escala": 100,
+    "itens": [
+     {
+      "texto": "EDUCADAS",
+      "valor": 80.8,
+      "sufixo": "%",
+      "em": 60
+     },
+     {
+      "texto": "GROSSAS",
+      "valor": 84.8,
+      "sufixo": "%",
+      "em": 68
+     }
+    ]
+   }
+  },
+  {
+   "de": 70,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "recorte",
+    "foto": "assets/post.jpg",
+    "texto": "SAM ALTMAN, CEO DA OPENAI",
+    "em": 74,
+    "sprite": "balao"
+   }
+  },
+  {
+   "de": 80,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "medidor",
+    "titulo": "Custo",
+    "sprite": "robo",
+    "em": 83,
+    "ate": 94
+   }
+  },
+  {
+   "de": 99,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 110,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "tirinha",
+    "itens": [
+     {
+      "sprite": "celular",
+      "texto": "Abra o ChatGPT",
+      "em": 110
+     },
+     {
+      "sprite": "feliz",
+      "texto": "Seu perfil",
+      "em": 116
+     },
+     {
+      "sprite": "monitor",
+      "texto": "Personalizar",
+      "em": 120
+     },
+     {
+      "sprite": "lapis",
+      "texto": "Cole o texto",
+      "em": 123
+     }
+    ]
+   }
+  },
+  {
+   "de": 127,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "digitando",
+    "texto": "Vai direto na resposta e só depois explica.",
+    "em": 127,
+    "ate": 134,
+    "sprite": "lapis"
+   }
+  },
+  {
+   "de": 135,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "tirinha",
+    "itens": [
+     {
+      "sprite": "coracao",
+      "texto": "Elogio",
+      "em": 135,
+      "riscar": 136
+     },
+     {
+      "sprite": "balao",
+      "texto": "Rodeio",
+      "em": 137,
+      "riscar": 138
+     },
+     {
+      "sprite": "muro",
+      "texto": "Em cima do muro",
+      "em": 139,
+      "riscar": 145
+     }
+    ]
+   }
+  },
+  {
+   "de": 146,
+   "tipo": "rosto"
+  },
+  {
+   "de": 152,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "desenho",
+    "sprite": "foguete",
+    "texto": "Direto ao ponto",
+    "etiqueta": "salvo",
+    "em": 157
+   }
+  },
+  {
+   "de": 164,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "desenho",
+    "sprite": "bau",
+    "texto": "O truque",
+    "etiqueta": "pergunta importante",
+    "em": 167
+   }
+  },
+  {
+   "de": 175,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "digitando",
+    "texto": "Eu devo largar o meu emprego?",
+    "em": 178,
+    "ate": 182,
+    "sprite": "robo"
+   }
+  },
+  {
+   "de": 187,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "digitando",
+    "titulo": "Coloque antes",
+    "texto": "Seja sincero, eu não quero que você me agrade, eu quero a resposta certa.",
+    "em": 187,
+    "ate": 200,
+    "sprite": "robo"
+   }
+  },
+  {
+   "de": 201,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "desenho",
+    "sprite": "livro",
+    "texto": "Guia completo",
+    "etiqueta": "no Direct",
+    "em": 205
+   }
+  },
+  {
+   "de": 208,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "seguir",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 208,
+    "comente": {
+     "texto": "CHATGPT",
+     "em": 212
+    },
+    "direct": 219
+   }
+  }
+ ]
+}

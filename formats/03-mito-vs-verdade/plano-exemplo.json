@@ -1,0 +1,294 @@
+{
+ "formato": "03-mito-vs-verdade",
+ "estilo": "editai",
+ "titulo": "Freefall: mito ou verdade",
+ "rosto": {
+  "topo": 660,
+  "queixo": 1390,
+  "centro": 545
+ },
+ "correcoes": {
+  "177": "Claude,",
+  "221": "Claude",
+  "0": "Criaram",
+  "81": "Ctrl",
+  "82": "e",
+  "92": "Ele vê",
+  "144": "IA.",
+  "184": "grátis",
+  "189": "Pelo",
+  "190": "Ollama",
+  "244": "e",
+  "245": "comenta",
+  "246": "SKY"
+ },
+ "destaques": [
+  9,
+  14,
+  51,
+  73,
+  80,
+  85,
+  91,
+  95,
+  114,
+  125,
+  131,
+  177,
+  178,
+  179,
+  184,
+  221,
+  224,
+  227,
+  243
+ ],
+ "fixos": [
+  {
+   "de": 21,
+   "ate": 60,
+   "tipo": "carimbo",
+   "texto": "Para a IA mexer no computador, só pagando o plano Pro.",
+   "em": 51,
+   "veredito": "mito"
+  },
+  {
+   "de": 61,
+   "ate": 78,
+   "tipo": "carimbo",
+   "texto": "A versão grátis tem limite de uso por semana.",
+   "em": 73,
+   "veredito": "mito"
+  },
+  {
+   "de": 108,
+   "ate": 121,
+   "tipo": "carimbo",
+   "texto": "Ela clica e digita por você.",
+   "em": 114,
+   "veredito": "verdade"
+  },
+  {
+   "de": 145,
+   "ate": 159,
+   "tipo": "carimbo",
+   "texto": "Ela apaga e paga sem te perguntar.",
+   "em": 157,
+   "veredito": "mito"
+  },
+  {
+   "de": 195,
+   "ate": 211,
+   "tipo": "carimbo",
+   "texto": "Precisa de uma chave de API.",
+   "em": 207,
+   "veredito": "mito"
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto"
+  },
+  {
+   "de": 9,
+   "tipo": "rosto",
+   "zoom": true,
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "Skydive",
+      "icone": "ia",
+      "em": 9
+     },
+     {
+      "texto": "OpenAI",
+      "icone": "casa",
+      "em": 14
+     }
+    ]
+   }
+  },
+  {
+   "de": 21,
+   "tipo": "aberta"
+  },
+  {
+   "de": 41,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 61,
+   "tipo": "aberta"
+  },
+  {
+   "de": 79,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Como funciona",
+    "itens": [
+     {
+      "texto": "Segura",
+      "icone": "alvo",
+      "em": 80
+     },
+     {
+      "texto": "Fala",
+      "icone": "microfone",
+      "em": 85
+     },
+     {
+      "texto": "Ele faz",
+      "icone": "check",
+      "em": 91
+     }
+    ]
+   }
+  },
+  {
+   "de": 92,
+   "tipo": "rosto",
+   "zoom": true,
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "Vê a tela ao vivo",
+      "icone": "olho",
+      "em": 95
+     }
+    ]
+   }
+  },
+  {
+   "de": 108,
+   "tipo": "aberta"
+  },
+  {
+   "de": 122,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "Na hora",
+    "itens": [
+     {
+      "texto": "Rolar a página",
+      "icone": "documento",
+      "em": 125
+     },
+     {
+      "texto": "Abrir o Safari",
+      "icone": "video",
+      "em": 131
+     },
+     {
+      "texto": "Sem chamar a IA",
+      "icone": "relogio",
+      "em": 138
+     }
+    ]
+   }
+  },
+  {
+   "de": 145,
+   "tipo": "aberta"
+  },
+  {
+   "de": 160,
+   "tipo": "rosto",
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "ESC 2 vezes para tudo",
+      "icone": "x",
+      "em": 165
+     }
+    ]
+   }
+  },
+  {
+   "de": 173,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "Funciona com",
+    "itens": [
+     {
+      "texto": "Claude",
+      "icone": "ia",
+      "em": 177
+     },
+     {
+      "texto": "ChatGPT",
+      "icone": "chat",
+      "em": 178
+     },
+     {
+      "texto": "Gemini",
+      "icone": "ia",
+      "em": 179
+     },
+     {
+      "texto": "Modelo grátis",
+      "icone": "dinheiro",
+      "em": 184
+     }
+    ]
+   }
+  },
+  {
+   "de": 189,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 195,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 212,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Também controlam a tela",
+    "itens": [
+     {
+      "texto": "Claude Code",
+      "icone": "ia",
+      "em": 221
+     },
+     {
+      "texto": "Codex",
+      "icone": "ferramentas",
+      "em": 224
+     },
+     {
+      "texto": "Cursor",
+      "icone": "alvo",
+      "em": 227
+     }
+    ]
+   }
+  },
+  {
+   "de": 235,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 243,
+    "comente": {
+     "texto": "SKY",
+     "em": 246
+    }
+   }
+  }
+ ]
+}

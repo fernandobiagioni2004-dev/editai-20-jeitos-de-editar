@@ -1,0 +1,320 @@
+{
+ "formato": "05-top-5-com-contador",
+ "estilo": "editai",
+ "titulo": "5 conectores do Claude",
+ "rosto": {
+  "topo": 700,
+  "queixo": 1355,
+  "centro": 540
+ },
+ "correcoes": {
+  "8": "Claude.",
+  "19": "Claude",
+  "58": "Claude",
+  "97": "Claude",
+  "130": "Claude.",
+  "162": "Claude",
+  "207": "Claude"
+ },
+ "destaques": [
+  14,
+  33,
+  36,
+  54,
+  81,
+  92,
+  104,
+  108,
+  114,
+  123,
+  135,
+  137,
+  138,
+  158,
+  180,
+  186,
+  205,
+  206
+ ],
+ "fixos": [
+  {
+   "de": 9,
+   "ate": 190,
+   "tipo": "placar",
+   "itens": [
+    {
+     "numero": 1,
+     "texto": "Perplexity",
+     "detalhe": "Pesquisa em tempo real",
+     "em": 9
+    },
+    {
+     "numero": 2,
+     "texto": "Firecrawl",
+     "detalhe": "Enxerga a internet",
+     "em": 49
+    },
+    {
+     "numero": 3,
+     "texto": "PostHog",
+     "detalhe": "O detetive do seu site",
+     "em": 87
+    },
+    {
+     "numero": 4,
+     "texto": "Playwright",
+     "detalhe": "Dá mãos para o Claude",
+     "em": 118
+    },
+    {
+     "numero": 5,
+     "texto": "Composio",
+     "detalhe": "Conecta os seus apps",
+     "em": 153
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "atras": {
+    "texto": "TOP 5"
+   }
+  },
+  {
+   "de": 9,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "numero",
+    "numero": "1",
+    "texto": "Perplexity",
+    "em": 14
+   }
+  },
+  {
+   "de": 15,
+   "tipo": "aberta"
+  },
+  {
+   "de": 30,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O que ele faz",
+    "itens": [
+     {
+      "texto": "Pesquisa profunda",
+      "icone": "olho",
+      "em": 33
+     },
+     {
+      "texto": "Qualquer tema",
+      "icone": "chat",
+      "em": 36
+     },
+     {
+      "texto": "Em tempo real",
+      "icone": "relogio",
+      "em": 42
+     }
+    ]
+   }
+  },
+  {
+   "de": 49,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "numero",
+    "numero": "2",
+    "texto": "Firecrawl",
+    "em": 54
+   }
+  },
+  {
+   "de": 55,
+   "tipo": "aberta"
+  },
+  {
+   "de": 63,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O que ele extrai",
+    "itens": [
+     {
+      "texto": "Conteúdo do site",
+      "icone": "documento",
+      "em": 66
+     },
+     {
+      "texto": "Identidade visual",
+      "icone": "olho",
+      "em": 72
+     },
+     {
+      "texto": "Concorrentes",
+      "icone": "alvo",
+      "em": 81
+     }
+    ]
+   }
+  },
+  {
+   "de": 87,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "numero",
+    "numero": "3",
+    "texto": "PostHog",
+    "em": 92
+   }
+  },
+  {
+   "de": 93,
+   "tipo": "aberta"
+  },
+  {
+   "de": 102,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O que ele mostra",
+    "itens": [
+     {
+      "texto": "Bugs",
+      "icone": "x",
+      "em": 104
+     },
+     {
+      "texto": "Clientes perdidos",
+      "icone": "pessoa",
+      "em": 108
+     },
+     {
+      "texto": "Melhorias",
+      "icone": "check",
+      "em": 114
+     }
+    ]
+   }
+  },
+  {
+   "de": 118,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "numero",
+    "numero": "4",
+    "texto": "Playwright",
+    "em": 123
+   }
+  },
+  {
+   "de": 124,
+   "tipo": "aberta"
+  },
+  {
+   "de": 131,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "O que ele controla",
+    "itens": [
+     {
+      "texto": "Navegador",
+      "icone": "video",
+      "em": 135
+     },
+     {
+      "texto": "Formulários",
+      "icone": "documento",
+      "em": 137
+     },
+     {
+      "texto": "Teste do site",
+      "icone": "check",
+      "em": 138
+     }
+    ]
+   }
+  },
+  {
+   "de": 141,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 153,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "numero",
+    "numero": "5",
+    "texto": "Composio",
+    "em": 158
+   }
+  },
+  {
+   "de": 159,
+   "tipo": "aberta"
+  },
+  {
+   "de": 174,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "comparacao",
+    "linhas": [
+     {
+      "texto": "Antes",
+      "em": 175,
+      "blocos": [
+       {
+        "texto": "App 1",
+        "em": 180
+       },
+       {
+        "texto": "App 2",
+        "em": 181
+       },
+       {
+        "texto": "App 3",
+        "em": 183
+       }
+      ]
+     },
+     {
+      "texto": "Agora",
+      "em": 184,
+      "destaque": true,
+      "blocos": [
+       {
+        "texto": "Tudo de uma vez",
+        "em": 186,
+        "destaque": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "de": 191,
+   "tipo": "rosto"
+  },
+  {
+   "de": 200,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 205,
+    "comente": {
+     "texto": "CLAUDE",
+     "em": 206
+    }
+   }
+  }
+ ]
+}

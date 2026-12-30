@@ -1,0 +1,128 @@
+{
+ "titulo": "Linha do tempo",
+ "formato": "06-linha-do-tempo",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 11,
+ "dados": {
+  "marcos": [
+   {
+    "ano": 2019,
+    "titulo": [
+     "Tudo na mão"
+    ],
+    "icone": "tesoura"
+   },
+   {
+    "ano": 2022,
+    "titulo": [
+     "Legenda",
+     "automática"
+    ],
+    "icone": "legenda"
+   },
+   {
+    "ano": 2024,
+    "titulo": [
+     "Cortes com IA"
+    ],
+    "icone": "ia"
+   },
+   {
+    "ano": 2026,
+    "titulo": [
+     "Você só pede"
+    ],
+    "icone": "pedir",
+    "digita": "edita esse vídeo"
+   }
+  ]
+ },
+ "momentos": {
+  "marcos": [
+   "0.35s",
+   "2.82s",
+   "4.92s",
+   "7.02s"
+  ],
+  "volta": "9.78s"
+ },
+ "legendas": [
+  {
+   "texto": "Antes era",
+   "t": [
+    0.37,
+    0.63
+   ],
+   "fim": 1.0
+  },
+  {
+   "texto": "tudo *na mão.*",
+   "t": [
+    1.03,
+    1.53
+   ],
+   "fim": 2.4
+  },
+  {
+   "texto": "Depois veio a",
+   "t": [
+    2.43,
+    2.67,
+    2.83
+   ],
+   "fim": 3.2
+  },
+  {
+   "texto": "legenda *automática.*",
+   "t": [
+    3.23,
+    3.73
+   ],
+   "fim": 4.6
+  },
+  {
+   "texto": "Aí vieram os",
+   "t": [
+    4.63,
+    4.77,
+    4.97
+   ],
+   "fim": 5.35
+  },
+  {
+   "texto": "cortes *com IA.*",
+   "t": [
+    5.4,
+    5.7
+   ],
+   "fim": 6.6
+  },
+  {
+   "texto": "E hoje",
+   "t": [
+    6.67,
+    6.9
+   ],
+   "fim": 7.3
+  },
+  {
+   "texto": "você [só pede.]",
+   "t": [
+    7.37,
+    7.87
+   ],
+   "fim": 8.7
+  },
+  {
+   "texto": "E a IA *edita.*",
+   "t": [
+    8.73,
+    8.9,
+    9.03,
+    9.23
+   ],
+   "fim": 9.77
+  }
+ ]
+}

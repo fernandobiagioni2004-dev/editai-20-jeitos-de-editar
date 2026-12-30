@@ -1,0 +1,146 @@
+{
+ "titulo": "Formato ranking",
+ "formato": "08-tier-list",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 11.5,
+ "dados": {
+  "titulo": "Ranking de ganchos",
+  "faixas": [
+   "S",
+   "A",
+   "B",
+   "C",
+   "D",
+   "F"
+  ],
+  "itens": [
+   {
+    "nome": "Pergunta direta",
+    "faixa": "A"
+   },
+   {
+    "nome": "Número específico",
+    "faixa": "S"
+   },
+   {
+    "nome": "Promessa vaga",
+    "faixa": "D"
+   },
+   {
+    "nome": "Bom dia, pessoal",
+    "faixa": "F",
+    "apaga": true
+   },
+   {
+    "nome": "História curta",
+    "faixa": "S"
+   }
+  ]
+ },
+ "momentos": {
+  "pega": [
+   "0.95s",
+   "2.65s",
+   "4.5s",
+   "6.1s",
+   "7.95s"
+  ],
+  "solta": [
+   "1.75s",
+   "3.55s",
+   "5.3s",
+   "6.95s",
+   "8.8s"
+  ],
+  "volta": "10.48s"
+ },
+ "legendas": [
+  {
+   "texto": "Pergunta direta?",
+   "t": [
+    0.97,
+    1.3
+   ],
+   "fim": 1.8
+  },
+  {
+   "texto": "Essa é [A].",
+   "t": [
+    1.83,
+    2.1,
+    2.3
+   ],
+   "fim": 2.7
+  },
+  {
+   "texto": "Número específico?",
+   "t": [
+    2.73,
+    3.0
+   ],
+   "fim": 3.6
+  },
+  {
+   "texto": "Isso é [S].",
+   "t": [
+    3.63,
+    3.9,
+    4.1
+   ],
+   "fim": 4.5
+  },
+  {
+   "texto": "Promessa vaga?",
+   "t": [
+    4.53,
+    4.83
+   ],
+   "fim": 5.3
+  },
+  {
+   "texto": "Fica no [D].",
+   "t": [
+    5.33,
+    5.57,
+    5.8
+   ],
+   "fim": 6.2
+  },
+  {
+   "texto": "Bom dia, pessoal?",
+   "t": [
+    6.23,
+    6.4,
+    6.57
+   ],
+   "fim": 7.03
+  },
+  {
+   "texto": "Direto pro [F].",
+   "t": [
+    7.07,
+    7.37,
+    7.6
+   ],
+   "fim": 8.0
+  },
+  {
+   "texto": "História curta?",
+   "t": [
+    8.03,
+    8.33
+   ],
+   "fim": 8.8
+  },
+  {
+   "texto": "Também é [S].",
+   "t": [
+    8.83,
+    9.13,
+    9.33
+   ],
+   "fim": 9.77
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "nome": "Linha do Tempo",
+  "numero": 6,
+  "zoom": 1.14,
+  "barraDeProgresso": false,
+  "efeitosSonoros": 0.5,
+  "musica": "",
+  "volumeMusica": 0.1
+}

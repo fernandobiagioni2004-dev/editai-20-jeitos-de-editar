@@ -1,0 +1,15 @@
+{
+  "nome": "Claro",
+  "descricao": "Fundo claro, cantos redondos e movimento calmo. Saúde, estética e bem-estar.",
+  "cores": { "principal": "#0f766e", "secundaria": "#7cc4bb", "fundo": "#f4f7f6", "superficie": "#ffffff", "texto": "#14312e" },
+  "fontes": { "titulo": "Poppins", "texto": "Poppins", "tecnica": "Poppins" },
+  "cantos": 1.6,
+  "legenda": { "destaque": "etiqueta", "tamanho": 60, "palavrasPorBloco": 3, "caixaAlta": false },
+  "animacao": "fluida",
+  "cinema": true,
+  "sombra": 0.5,
+  "transicao": "painel",
+  "fundoDoPainel": "liso",
+  "zoom": 1.08,
+  "efeitosSonoros": 0.3
+}

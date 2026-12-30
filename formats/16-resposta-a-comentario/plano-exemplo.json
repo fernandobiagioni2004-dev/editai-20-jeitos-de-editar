@@ -1,0 +1,175 @@
+{
+ "formato": "16-resposta-a-comentario",
+ "estilo": "editai",
+ "titulo": "Widget de iPhone com o Claude",
+ "rosto": {
+  "topo": 680,
+  "queixo": 1400,
+  "centro": 590
+ },
+ "correcoes": {},
+ "destaques": [
+  64,
+  68,
+  73,
+  93,
+  102,
+  115,
+  127,
+  130,
+  150,
+  152
+ ],
+ "fixos": [
+  {
+   "de": 0,
+   "ate": 143,
+   "tipo": "comentario",
+   "arroba": "@seguidor",
+   "texto": "Dá pra criar widget de iPhone sem instalar nada?"
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "aberta"
+  },
+  {
+   "de": 15,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 19,
+   "tipo": "aberta"
+  },
+  {
+   "de": 31,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 39,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "conversa",
+    "titulo": "Peça assim",
+    "itens": [
+     {
+      "de": "pessoa",
+      "texto": "Faz um widget que mostra o meu dia",
+      "em": 41
+     }
+    ]
+   }
+  },
+  {
+   "de": 62,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Depois",
+    "itens": [
+     {
+      "texto": "Claude cria",
+      "icone": "ia",
+      "em": 64
+     },
+     {
+      "texto": "Tela inicial",
+      "icone": "casa",
+      "em": 68
+     },
+     {
+      "texto": "Permitir",
+      "icone": "check",
+      "em": 73
+     }
+    ]
+   }
+  },
+  {
+   "de": 76,
+   "tipo": "aberta"
+  },
+  {
+   "de": 81,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 90,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "Toda manhã",
+    "itens": [
+     {
+      "texto": "Monta o seu dia",
+      "icone": "calendario",
+      "em": 93
+     },
+     {
+      "texto": "Você vê primeiro",
+      "icone": "olho",
+      "em": 99
+     },
+     {
+      "texto": "Sem abrir outro app",
+      "icone": "check",
+      "em": 102
+     }
+    ]
+   }
+  },
+  {
+   "de": 106,
+   "tipo": "aberta"
+  },
+  {
+   "de": 114,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "Outras ideias",
+    "itens": [
+     {
+      "texto": "Gastos do mês",
+      "icone": "dinheiro",
+      "em": 115
+     },
+     {
+      "texto": "Hábito diário",
+      "icone": "check",
+      "em": 127
+     },
+     {
+      "texto": "Contagem da viagem",
+      "icone": "calendario",
+      "em": 130
+     }
+    ]
+   }
+  },
+  {
+   "de": 138,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 144,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 150,
+    "comente": {
+     "texto": "WIDGET",
+     "em": 152
+    }
+   }
+  }
+ ]
+}

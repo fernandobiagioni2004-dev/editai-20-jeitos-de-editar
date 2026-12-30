@@ -1,0 +1,354 @@
+{
+ "formato": "20-cards-em-orbita",
+ "estilo": "editai",
+ "titulo": "Edite vídeo com o Claude Code",
+ "rosto": {
+  "topo": 645,
+  "queixo": 1390,
+  "centro": 565
+ },
+ "correcoes": {
+  "8": "Claude",
+  "63": "Claude",
+  "37": "com",
+  "38": "",
+  "81": "essas",
+  "86": "Remotion",
+  "90": "FFmpeg",
+  "91": "",
+  "102": "yt-dlp",
+  "103": "",
+  "185": "e",
+  "191": "um"
+ },
+ "destaques": [
+  22,
+  25,
+  27,
+  63,
+  71,
+  85,
+  86,
+  90,
+  102,
+  120,
+  136,
+  140,
+  159,
+  179,
+  233,
+  235
+ ],
+ "fixos": [
+  {
+   "de": 45,
+   "ate": 59,
+   "tipo": "orbita",
+   "em": 48,
+   "volta": 8,
+   "itens": [
+    {
+     "foto": "assets/post1.jpg"
+    },
+    {
+     "foto": "assets/post2.jpg"
+    },
+    {
+     "foto": "assets/post3.jpg"
+    },
+    {
+     "foto": "assets/post4.jpg"
+    },
+    {
+     "foto": "assets/post5.jpg"
+    },
+    {
+     "foto": "assets/post6.jpg"
+    }
+   ]
+  },
+  {
+   "de": 84,
+   "ate": 108,
+   "tipo": "leque",
+   "itens": [
+    {
+     "texto": "HyperFrames",
+     "icone": "video",
+     "em": 85
+    },
+    {
+     "texto": "Remotion",
+     "icone": "ferramentas",
+     "em": 86
+    },
+    {
+     "texto": "FFmpeg",
+     "icone": "alvo",
+     "em": 90
+    },
+    {
+     "texto": "Whisper",
+     "icone": "microfone",
+     "em": 94
+    },
+    {
+     "texto": "yt-dlp",
+     "icone": "olho",
+     "em": 102,
+     "destaque": true
+    }
+   ]
+  },
+  {
+   "de": 116,
+   "ate": 128,
+   "tipo": "leque",
+   "em": 120,
+   "itens": [
+    {
+     "foto": "assets/post3.jpg"
+    },
+    {
+     "foto": "assets/post5.jpg"
+    },
+    {
+     "foto": "assets/post1.jpg"
+    },
+    {
+     "foto": "assets/post6.jpg"
+    },
+    {
+     "foto": "assets/post2.jpg"
+    }
+   ]
+  },
+  {
+   "de": 129,
+   "ate": 155,
+   "tipo": "leque",
+   "itens": [
+    {
+     "texto": "Fonte",
+     "icone": "documento",
+     "em": 136
+    },
+    {
+     "texto": "Cor",
+     "icone": "olho",
+     "em": 138
+    },
+    {
+     "texto": "Legenda",
+     "icone": "chat",
+     "em": 140
+    },
+    {
+     "texto": "Ritmo",
+     "icone": "relogio",
+     "em": 142,
+     "destaque": true
+    }
+   ]
+  },
+  {
+   "de": 178,
+   "ate": 200,
+   "tipo": "orbita",
+   "em": 179,
+   "volta": 10,
+   "itens": [
+    {
+     "texto": "Corta",
+     "icone": "alvo",
+     "destaque": true
+    },
+    {
+     "texto": "Legenda",
+     "icone": "chat"
+    },
+    {
+     "texto": "Motion",
+     "icone": "video"
+    },
+    {
+     "texto": "Storyboard",
+     "icone": "tarefas"
+    },
+    {
+     "texto": "Aprovação",
+     "icone": "check",
+     "destaque": true
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto"
+  },
+  {
+   "de": 9,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 15,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Tudo o que você vai ver",
+    "itens": [
+     {
+      "texto": "Ferramentas",
+      "icone": "ferramentas",
+      "em": 22
+     },
+     {
+      "texto": "Prompts",
+      "icone": "chat",
+      "em": 25
+     },
+     {
+      "texto": "Passos",
+      "icone": "tarefas",
+      "em": 27
+     }
+    ]
+   }
+  },
+  {
+   "de": 29,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 40,
+   "tipo": "aberta"
+  },
+  {
+   "de": 45,
+   "tipo": "aberta"
+  },
+  {
+   "de": 60,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Passo 1",
+    "itens": [
+     {
+      "texto": "Claude Code",
+      "icone": "ia",
+      "em": 63
+     },
+     {
+      "texto": "Computador",
+      "icone": "casa",
+      "em": 68
+     },
+     {
+      "texto": "Pasta",
+      "icone": "documento",
+      "em": 71
+     }
+    ]
+   }
+  },
+  {
+   "de": 76,
+   "tipo": "aberta"
+  },
+  {
+   "de": 84,
+   "tipo": "aberta"
+  },
+  {
+   "de": 109,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "aviso",
+    "icone": "olho",
+    "texto": "Ensine o seu estilo",
+    "em": 112
+   }
+  },
+  {
+   "de": 116,
+   "tipo": "aberta"
+  },
+  {
+   "de": 129,
+   "tipo": "aberta"
+  },
+  {
+   "de": 146,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 156,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "passos",
+    "titulo": "Passo 3",
+    "itens": [
+     {
+      "texto": "Grava",
+      "icone": "video",
+      "em": 159
+     },
+     {
+      "texto": "Pasta",
+      "icone": "documento",
+      "em": 169
+     },
+     {
+      "texto": "Prompt",
+      "icone": "chat",
+      "em": 173
+     }
+    ]
+   }
+  },
+  {
+   "de": 178,
+   "tipo": "aberta"
+  },
+  {
+   "de": 201,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "conversa",
+    "titulo": "Quer ajustar?",
+    "itens": [
+     {
+      "de": "pessoa",
+      "texto": "Aumenta a legenda",
+      "em": 210
+     }
+    ]
+   }
+  },
+  {
+   "de": 220,
+   "tipo": "rosto"
+  },
+  {
+   "de": 225,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 233,
+    "comente": {
+     "texto": "EDITOR",
+     "em": 235
+    }
+   }
+  }
+ ]
+}

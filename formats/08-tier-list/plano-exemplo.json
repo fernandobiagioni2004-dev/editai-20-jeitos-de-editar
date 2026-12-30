@@ -1,0 +1,140 @@
+{
+ "formato": "08-tier-list",
+ "estilo": "editai",
+ "titulo": "Ranking de jeitos de estudar",
+ "rosto": {
+  "topo": 640,
+  "queixo": 1330,
+  "centro": 540
+ },
+ "correcoes": {
+  "27": "inteiro?",
+  "31": "D.",
+  "32": "Se",
+  "37": "Reler",
+  "42": "C.",
+  "43": "Dá",
+  "57": "B.",
+  "58": "Serve",
+  "65": "A.",
+  "66": "Funciona",
+  "78": "A.",
+  "79": "Você",
+  "98": "conta:",
+  "105": "lugar?"
+ },
+ "destaques": [
+  2,
+  10,
+  16,
+  23,
+  31,
+  42,
+  57,
+  65,
+  78,
+  92,
+  104
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "zooms": [
+    {
+     "em": 10
+    }
+   ]
+  },
+  {
+   "de": 13,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "ranking",
+    "itens": [
+     {
+      "texto": "Grifar tudo",
+      "icone": "documento",
+      "nota": "D",
+      "em": 24,
+      "vai": 31
+     },
+     {
+      "texto": "Reler o resumo",
+      "icone": "resumo",
+      "nota": "C",
+      "em": 37,
+      "vai": 42
+     },
+     {
+      "texto": "Aula em dobro",
+      "icone": "video",
+      "nota": "B",
+      "em": 51,
+      "vai": 57
+     },
+     {
+      "texto": "Cartões de memória",
+      "icone": "tarefas",
+      "nota": "A",
+      "em": 61,
+      "vai": 65
+     },
+     {
+      "texto": "Explicar a um amigo",
+      "icone": "chat",
+      "nota": "A",
+      "em": 72,
+      "vai": 78
+     }
+    ]
+   }
+  },
+  {
+   "de": 87,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "ranking",
+    "titulo": "",
+    "itens": [
+     {
+      "texto": "Grifar tudo",
+      "icone": "documento",
+      "nota": "D"
+     },
+     {
+      "texto": "Reler o resumo",
+      "icone": "resumo",
+      "nota": "C"
+     },
+     {
+      "texto": "Aula em dobro",
+      "icone": "video",
+      "nota": "B"
+     },
+     {
+      "texto": "Cartões de memória",
+      "icone": "tarefas",
+      "nota": "A"
+     },
+     {
+      "texto": "Explicar a um amigo",
+      "icone": "chat",
+      "nota": "A"
+     },
+     {
+      "texto": "Resolver questões",
+      "icone": "alvo",
+      "nota": "S",
+      "em": 94,
+      "vai": 95
+     }
+    ]
+   }
+  },
+  {
+   "de": 101,
+   "tipo": "rosto"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "titulo": "Resposta a comentário",
+ "formato": "16-resposta-a-comentario",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10,
+ "dados": {
+  "usuario": "@seguidor",
+  "linhas": [
+   "Dá pra editar",
+   "sem saber nada",
+   "de edição?"
+  ],
+  "grifo": 1
+ },
+ "momentos": {
+  "entra": "0.33s",
+  "grifa": "2.55s",
+  "certo": "3.6s",
+  "encolhe": "6.4s",
+  "descola": "8.85s"
+ },
+ "legendas": [
+  {
+   "texto": "Me perguntaram",
+   "t": [
+    0.97,
+    1.17
+   ],
+   "fim": 1.7
+  },
+  {
+   "texto": "isso aqui:",
+   "t": [
+    1.77,
+    2.07
+   ],
+   "fim": 2.6
+  },
+  {
+   "texto": "sem saber *nada?*",
+   "t": [
+    2.63,
+    2.87,
+    3.2
+   ],
+   "fim": 3.77
+  },
+  {
+   "texto": "[Dá.]",
+   "t": [
+    3.8
+   ],
+   "fim": 4.6
+  },
+  {
+   "texto": "Você só precisa",
+   "t": [
+    4.63,
+    4.83,
+    5.0
+   ],
+   "fim": 5.47
+  },
+  {
+   "texto": "*pedir* pra IA",
+   "t": [
+    5.5,
+    5.73,
+    5.97
+   ],
+   "fim": 6.4
+  },
+  {
+   "texto": "e conferir",
+   "t": [
+    6.45,
+    6.7
+   ],
+   "fim": 7.3
+  },
+  {
+   "texto": "o [resultado].",
+   "t": [
+    7.33,
+    7.67
+   ],
+   "fim": 8.6
+  }
+ ]
+}

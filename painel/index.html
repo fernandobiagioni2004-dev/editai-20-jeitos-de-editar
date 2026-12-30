@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EditAI: monte a sua edição</title>
+<link rel="icon" href="/assets/marca-editai.svg">
+<link rel="stylesheet" href="/painel/painel.css">
+</head>
+<body>
+<header><span class="logo" role="img" aria-label="EditAI"></span><p class="ficha mono" id="ficha"></p></header>
+<main>
+  <div class="passos">
+    <div class="abre"><h1>Monte a sua edição</h1><p>Escolha aqui e veja o resultado ao lado, na hora. No fim, clique em Começar a edição e volte para a conversa.</p></div>
+    <div id="passos"></div>
+  </div>
+  <aside class="monitor" aria-label="Prévia">
+    <div class="titulo"><h2 id="oque"></h2><span class="mono">exemplo</span></div>
+    <div class="fone" id="fone"><video id="tela" muted loop playsinline preload="auto"></video><div class="lente"><iframe id="vivo" title="Exemplo com as suas escolhas" sandbox="allow-scripts allow-same-origin" scrolling="no" tabindex="-1" hidden></iframe></div></div>
+    <div class="faixas" id="faixas"><div class="regua"></div><div class="faixa" id="f0"></div><div class="faixa" id="f1"></div><div class="faixa som" id="f2"><canvas id="ondas" width="720" height="64"></canvas><span></span></div><i id="agulha"></i>
+      <input type="range" id="busca" min="0" max="1000" value="0" aria-label="Posição da prévia"></div>
+    <div class="botoes"><button type="button" id="tocar" class="peq"></button><span class="mono" id="tempo"></span><button type="button" id="ouvir" class="peq" aria-pressed="false">Ouvir com som</button></div>
+    <button type="button" class="pri" id="comecar"><span>Começar a edição</span><i aria-hidden="true">→</i></button>
+    <p id="aviso" aria-live="polite"></p>
+  </aside>
+</main>
+<div class="fim" id="fim" hidden></div>
+<audio id="musica" loop preload="none"></audio>
+<script type="module" src="/painel/painel.js"></script>
+</body>
+</html>

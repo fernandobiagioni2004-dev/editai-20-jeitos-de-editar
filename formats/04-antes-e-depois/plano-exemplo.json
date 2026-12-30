@@ -1,0 +1,80 @@
+{
+ "formato": "04-antes-e-depois",
+ "estilo": "editai",
+ "titulo": "Bruto e editado",
+ "rosto": {
+  "topo": 640,
+  "queixo": 1330,
+  "centro": 540
+ },
+ "correcoes": {
+  "7": "Esse",
+  "10": "antes:",
+  "26": "depois.",
+  "27": "A",
+  "34": "Olha",
+  "36": "explicação:",
+  "41": "falando.",
+  "42": "Depois,"
+ },
+ "destaques": [
+  5,
+  10,
+  17,
+  20,
+  26,
+  31,
+  42,
+  46,
+  53
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "zooms": [
+    {
+     "em": 5
+    }
+   ]
+  },
+  {
+   "de": 7,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cortina",
+    "emPe": true,
+    "antes": {
+     "rotulo": "Antes",
+     "foto": "assets/bruto-1.jpg"
+    },
+    "depois": {
+     "rotulo": "Depois",
+     "foto": "assets/editado-1.jpg"
+    },
+    "em": 26
+   }
+  },
+  {
+   "de": 34,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cortina",
+    "emPe": true,
+    "antes": {
+     "rotulo": "Antes",
+     "foto": "assets/bruto-2.jpg"
+    },
+    "depois": {
+     "rotulo": "Depois",
+     "foto": "assets/editado-2.jpg"
+    },
+    "em": 42
+   }
+  },
+  {
+   "de": 48,
+   "tipo": "rosto"
+  }
+ ]
+}

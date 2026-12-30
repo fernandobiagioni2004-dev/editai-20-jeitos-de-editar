@@ -1,0 +1,61 @@
+{
+ "titulo": "Cortes de vídeo longo",
+ "formato": "11-cortes-de-video-longo",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10.2,
+ "dados": {
+  "tituloAntes": "Um vídeo *longo*",
+  "tituloDepois": "Três cortes *verticais*",
+  "duracao": "1:12:40",
+  "trechos": [
+   {
+    "ini": 0.085,
+    "fim": 0.19,
+    "tempo": "0:42"
+   },
+   {
+    "ini": 0.41,
+    "fim": 0.56,
+    "tempo": "0:58"
+   },
+   {
+    "ini": 0.757,
+    "fim": 0.845,
+    "tempo": "0:35"
+   }
+  ],
+  "escolhido": 1
+ },
+ "momentos": {
+  "varre": "1.08s",
+  "acaba": "3.53s",
+  "voa": [
+   "3.68s",
+   "4.13s",
+   "4.58s"
+  ],
+  "troca": "5.43s",
+  "destaca": "5.88s",
+  "abre": "6.48s"
+ },
+ "legendas": [
+  {
+   "texto": "Esse trecho",
+   "t": [
+    7.0,
+    7.33
+   ],
+   "fim": 7.9
+  },
+  {
+   "texto": "virou um [vídeo].",
+   "t": [
+    7.93,
+    8.37,
+    8.75
+   ],
+   "fim": 9.4
+  }
+ ]
+}

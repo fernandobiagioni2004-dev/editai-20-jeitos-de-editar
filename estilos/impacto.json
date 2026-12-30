@@ -1,0 +1,15 @@
+{
+  "nome": "Impacto",
+  "descricao": "Preto e amarelo, letra grande e corte seco. Vendas, serviços e obras.",
+  "cores": { "principal": "#ffd60a", "secundaria": "#ffffff", "fundo": "#101010", "superficie": "#262626", "texto": "#ffffff" },
+  "fontes": { "titulo": "Archivo Black", "texto": "Montserrat", "tecnica": "Montserrat" },
+  "cantos": 0.2,
+  "legenda": { "destaque": "cor", "tamanho": 76, "palavrasPorBloco": 2, "caixaAlta": true },
+  "animacao": "pop",
+  "cinema": true,
+  "sombra": 0.6,
+  "transicao": "corte",
+  "fundoDoPainel": "grade",
+  "zoom": 1.2,
+  "efeitosSonoros": 0.6
+}

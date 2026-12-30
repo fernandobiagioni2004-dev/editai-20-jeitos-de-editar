@@ -1,0 +1,271 @@
+{
+ "formato": "19-widgets-de-vidro",
+ "estilo": "editai",
+ "titulo": "As skills que mais cresceram",
+ "rosto": {
+  "topo": 715,
+  "queixo": 1400,
+  "centro": 550
+ },
+ "correcoes": {
+  "26": "Claude",
+  "47": "Claude",
+  "56": "IA.",
+  "71": "Claude",
+  "128": "Claude",
+  "2": "acabou",
+  "6": "skill",
+  "75": "dev",
+  "155": "skill",
+  "185": "na",
+  "216": "falso.",
+  "227": "segue",
+  "228": "e comenta",
+  "229": ""
+ },
+ "destaques": [
+  8,
+  68,
+  96,
+  123,
+  155,
+  230
+ ],
+ "fixos": [
+  {
+   "de": 20,
+   "ate": 38,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Skills do Claude",
+     "em": 23,
+     "valor": 5,
+     "sufixo": "de graça"
+    }
+   ]
+  },
+  {
+   "de": 39,
+   "ate": 56,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Hallmark",
+     "em": 42,
+     "frase": "Tira a cara de IA do design"
+    }
+   ]
+  },
+  {
+   "de": 57,
+   "ate": 66,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Hallmark no mês",
+     "em": 60,
+     "valor": 24,
+     "prefixo": "+",
+     "sufixo": "mil estrelas"
+    }
+   ]
+  },
+  {
+   "de": 67,
+   "ate": 94,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Ponytail",
+     "em": 68,
+     "frase": "O mínimo de código"
+    }
+   ]
+  },
+  {
+   "de": 95,
+   "ate": 119,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Impeccable",
+     "em": 96,
+     "frase": "Revisa antes de publicar"
+    }
+   ]
+  },
+  {
+   "de": 120,
+   "ate": 144,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Matt Pocock",
+     "em": 123,
+     "frase": "Hábito de engenheiro"
+    }
+   ]
+  },
+  {
+   "de": 153,
+   "ate": 216,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Cloudflare",
+     "em": 155,
+     "frase": "Auditoria de segurança"
+    }
+   ]
+  },
+  {
+   "de": 217,
+   "ate": 225,
+   "tipo": "vidro",
+   "itens": [
+    {
+     "texto": "Cloudflare no mês",
+     "em": 218,
+     "valor": 43,
+     "prefixo": "+",
+     "sufixo": "mil"
+    },
+    {
+     "texto": "Estrelas no mês",
+     "em": 221,
+     "barras": [
+      {
+       "texto": "Hallmark",
+       "valor": 24,
+       "rotulo": "24"
+      },
+      {
+       "texto": "Cloudflare",
+       "valor": 43,
+       "rotulo": "43"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "A mais viral do GitHub",
+      "icone": "grafico",
+      "em": 8
+     }
+    ]
+   }
+  },
+  {
+   "de": 11,
+   "tipo": "rosto",
+   "zoom": true
+  },
+  {
+   "de": 20,
+   "tipo": "aberta"
+  },
+  {
+   "de": 32,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 39,
+   "tipo": "aberta"
+  },
+  {
+   "de": 57,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 67,
+   "tipo": "aberta"
+  },
+  {
+   "de": 77,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 95,
+   "tipo": "aberta"
+  },
+  {
+   "de": 105,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 120,
+   "tipo": "aberta"
+  },
+  {
+   "de": 135,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 145,
+   "tipo": "rosto",
+   "zoom": true,
+   "grafico": {
+    "tipo": "etiquetas",
+    "itens": [
+     {
+      "texto": "A que mais cresceu",
+      "icone": "grafico",
+      "em": 147
+     }
+    ]
+   }
+  },
+  {
+   "de": 153,
+   "tipo": "aberta"
+  },
+  {
+   "de": 165,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 180,
+   "tipo": "aberta"
+  },
+  {
+   "de": 199,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 217,
+   "tipo": "aberta"
+  },
+  {
+   "de": 226,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 230,
+    "comente": {
+     "texto": "SKILLS",
+     "em": 231
+    }
+   }
+  }
+ ]
+}

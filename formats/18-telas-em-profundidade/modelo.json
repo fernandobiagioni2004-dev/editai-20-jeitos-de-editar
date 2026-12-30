@@ -1,0 +1,136 @@
+{
+ "titulo": "Telas em profundidade",
+ "formato": "18-telas-em-profundidade",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10.5,
+ "dados": {
+  "agenda": {
+   "titulo": "Agenda",
+   "mes": "DEZEMBRO",
+   "inicio": 6,
+   "hoje": 7,
+   "marcados": [
+    [
+     9,
+     "10h"
+    ],
+    [
+     15,
+     "15h"
+    ],
+    [
+     24,
+     "9h"
+    ]
+   ]
+  },
+  "conversa": {
+   "titulo": "Conversas",
+   "estado": "ONLINE",
+   "falas": [
+    "Oi! Tem horário amanhã?",
+    "Tenho às 15h. Posso marcar?",
+    "Pode sim, obrigado!"
+   ],
+   "campo": "Mensagem"
+  },
+  "painel": {
+   "titulo": "Painel",
+   "periodo": "SEMANA",
+   "rotulo": "Agendados",
+   "de": 4,
+   "ate": 12,
+   "barras": [
+    0.41,
+    0.54,
+    0.48,
+    0.68,
+    0.62,
+    0.83,
+    1
+   ]
+  }
+ },
+ "momentos": {
+  "entra": "0.2s",
+  "agenda": "1.62s",
+  "marca": [
+   "2.4s",
+   "2.62s",
+   "3.0s"
+  ],
+  "conversa": "4.15s",
+  "falas": [
+   "4.95s",
+   "5.5s",
+   "5.95s",
+   "6.42s"
+  ],
+  "painel": "6.78s",
+  "conta": "7.42s",
+  "sai": "9.25s"
+ },
+ "legendas": [
+  {
+   "texto": "Enquanto você grava,",
+   "t": [
+    0.57,
+    0.83,
+    1.03
+   ],
+   "fim": 1.5
+  },
+  {
+   "texto": "os horários entram",
+   "t": [
+    1.63,
+    1.77,
+    2.0
+   ],
+   "fim": 2.45
+  },
+  {
+   "texto": "na [agenda],",
+   "t": [
+    2.47,
+    3.03
+   ],
+   "fim": 4.1
+  },
+  {
+   "texto": "as mensagens",
+   "t": [
+    4.23,
+    4.43
+   ],
+   "fim": 5.0
+  },
+  {
+   "texto": "são *respondidas*",
+   "t": [
+    5.03,
+    5.53
+   ],
+   "fim": 6.67
+  },
+  {
+   "texto": "e você acompanha",
+   "t": [
+    6.83,
+    6.97,
+    7.13
+   ],
+   "fim": 7.6
+  },
+  {
+   "texto": "tudo no [painel].",
+   "t": [
+    7.63,
+    8.0,
+    8.33
+   ],
+   "fim": 9.07
+  }
+ ]
+}

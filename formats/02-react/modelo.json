@@ -1,0 +1,63 @@
+{
+ "titulo": "React lado a lado",
+ "formato": "02-react",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10,
+ "dados": {
+  "barras": [
+   0.255,
+   0.37,
+   0.47,
+   0.6,
+   0.42,
+   0.7,
+   1.0
+  ],
+  "alvo": 4,
+  "tempo": [
+   5,
+   7,
+   "0:11"
+  ]
+ },
+ "momentos": {
+  "pausa": "2.75s",
+  "aponta": "3.75s",
+  "solta": "6.35s"
+ },
+ "legendas": [
+  {
+   "texto": "Repara nesse",
+   "t": [
+    2.78,
+    3.13
+   ],
+   "fim": 3.75
+  },
+  {
+   "texto": "[detalhe] aqui.",
+   "t": [
+    3.78,
+    4.15
+   ],
+   "fim": 4.92
+  },
+  {
+   "texto": "Agora olha",
+   "t": [
+    4.95,
+    5.17
+   ],
+   "fim": 5.55
+  },
+  {
+   "texto": "o *resultado.*",
+   "t": [
+    5.57,
+    5.73
+   ],
+   "fim": 6.4
+  }
+ ]
+}

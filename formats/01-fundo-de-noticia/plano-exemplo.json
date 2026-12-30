@@ -1,0 +1,134 @@
+{
+ "formato": "01-fundo-de-noticia",
+ "estilo": "editai",
+ "titulo": "Muse, a nova IA da Meta",
+ "rosto": {
+  "topo": 650,
+  "queixo": 1345,
+  "centro": 545
+ },
+ "correcoes": {
+  "20": "edita",
+  "52": "reel",
+  "55": "salva",
+  "65": "transforma",
+  "66": "",
+  "88": "reel",
+  "99": "um"
+ },
+ "destaques": [
+  6,
+  65,
+  92,
+  140
+ ],
+ "fixos": [
+  {
+   "de": 0,
+   "ate": 162,
+   "tipo": "noticia",
+   "nome": "Notícia",
+   "fonte": "resumo da fala",
+   "chapeu": "Inteligência artificial",
+   "trechos": [
+    {
+     "texto": "Muse, a nova IA da Meta, monta vídeos e escreve roteiros",
+     "marca": "nova IA da Meta",
+     "em": 6
+    },
+    {
+     "texto": "Ela recebe os takes brutos e devolve o vídeo montado, com cortes e legendas.",
+     "marca": "devolve o vídeo montado",
+     "em": 32
+    },
+    {
+     "texto": "Analisa os Reels salvos no Instagram e transforma em ideias de conteúdo.",
+     "marca": "transforma em ideias",
+     "em": 65
+    },
+    {
+     "texto": "Fica dentro do Instagram: basta mandar um Reel e pedir um parecido.",
+     "marca": "mandar um Reel e pedir um parecido",
+     "em": 92
+    },
+    {
+     "texto": "Quem quiser testar ganha tokens grátis para começar.",
+     "marca": "tokens grátis",
+     "em": 127
+    },
+    {
+     "texto": "O código vale por 48 horas depois de criar a conta.",
+     "marca": "48 horas",
+     "em": 157
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "fundo"
+  },
+  {
+   "de": 18,
+   "tipo": "fundo",
+   "lado": "esquerda"
+  },
+  {
+   "de": 49,
+   "tipo": "fundo"
+  },
+  {
+   "de": 63,
+   "tipo": "fundo",
+   "lado": "direita"
+  },
+  {
+   "de": 79,
+   "tipo": "fundo"
+  },
+  {
+   "de": 98,
+   "tipo": "fundo",
+   "lado": "esquerda"
+  },
+  {
+   "de": 116,
+   "tipo": "fundo"
+  },
+  {
+   "de": 130,
+   "tipo": "dividida",
+   "grafico": {
+    "tipo": "lista",
+    "titulo": "Para resgatar",
+    "itens": [
+     {
+      "texto": "Baixar o app",
+      "icone": "ferramentas",
+      "em": 133
+     },
+     {
+      "texto": "Abrir Configurações",
+      "icone": "documento",
+      "em": 138
+     },
+     {
+      "texto": "Resgatar código",
+      "icone": "dinheiro",
+      "em": 140
+     },
+     {
+      "texto": "Confirmar",
+      "icone": "check",
+      "em": 147
+     }
+    ]
+   }
+  },
+  {
+   "de": 149,
+   "tipo": "fundo"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "titulo": "YouTube explicativo",
+ "formato": "12-youtube-explicativo",
+ "estilo": "editai",
+ "mudo": true,
+ "duracao": 10.5,
+ "dados": {
+  "capitulos": [
+   "Introdução",
+   "As etapas",
+   "Onde trava"
+  ],
+  "materia": "AULA · MARKETING",
+  "titulo": [
+   "Como funciona",
+   "um *funil de vendas*"
+  ],
+  "funil": [
+   {
+    "nome": "Visitantes"
+   },
+   {
+    "nome": "Interessados"
+   },
+   {
+    "nome": "Clientes"
+   }
+  ],
+  "curva": {
+   "pontos": [
+    "Visita",
+    "Interesse",
+    "Compra"
+   ],
+   "alerta": "Desistência"
+  }
+ },
+ "momentos": {
+  "capitulos": [
+   "0.1s",
+   "2.45s",
+   "6.0s"
+  ],
+  "titulo": "0.35s",
+  "funil": [
+   "2.75s",
+   "3.75s",
+   "4.6s"
+  ],
+  "curva": "6.05s",
+  "circulo": "7.35s",
+  "sai": "8.58s"
+ },
+ "legendas": [
+  {
+   "texto": "Como funciona",
+   "t": [
+    0.53,
+    0.77
+   ],
+   "fim": 1.27
+  },
+  {
+   "texto": "um [funil de vendas]?",
+   "t": [
+    1.3,
+    1.57
+   ],
+   "fim": 2.37
+  },
+  {
+   "texto": "Chegam os *visitantes,*",
+   "t": [
+    2.57,
+    2.77,
+    2.93
+   ],
+   "fim": 3.4
+  },
+  {
+   "texto": "alguns viram *interessados*",
+   "t": [
+    3.43,
+    3.6,
+    3.77
+   ],
+   "fim": 4.2
+  },
+  {
+   "texto": "e poucos, [clientes].",
+   "t": [
+    4.23,
+    4.37,
+    4.6
+   ],
+   "fim": 5.07
+  },
+  {
+   "texto": "Cada etapa *filtra.*",
+   "t": [
+    5.17,
+    5.37,
+    5.57
+   ],
+   "fim": 5.97
+  },
+  {
+   "texto": "Olha a *curva:*",
+   "t": [
+    6.13,
+    6.33,
+    6.47
+   ],
+   "fim": 6.97
+  },
+  {
+   "texto": "é *aqui* que",
+   "t": [
+    7.0,
+    7.15,
+    7.35
+   ],
+   "fim": 7.6
+  },
+  {
+   "texto": "a maioria [desiste].",
+   "t": [
+    7.63,
+    7.8,
+    8.07
+   ],
+   "fim": 8.6
+  },
+  {
+   "texto": "Vamos por *partes.*",
+   "t": [
+    8.97,
+    9.23,
+    9.43
+   ],
+   "fim": 9.97
+  }
+ ]
+}

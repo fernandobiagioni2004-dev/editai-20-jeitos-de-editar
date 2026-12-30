@@ -1,0 +1,247 @@
+{
+ "formato": "18-telas-em-profundidade",
+ "estilo": "editai",
+ "titulo": "Claude no LinkedIn",
+ "rosto": {
+  "topo": 630,
+  "queixo": 1375,
+  "centro": 575
+ },
+ "correcoes": {
+  "130": "sobre"
+ },
+ "destaques": [
+  10,
+  12,
+  15,
+  46,
+  64,
+  67,
+  73,
+  76,
+  82,
+  85,
+  93,
+  101,
+  110,
+  118,
+  128,
+  129,
+  152,
+  154
+ ],
+ "fixos": [
+  {
+   "de": 7,
+   "ate": 138,
+   "tipo": "telas",
+   "itens": [
+    {
+     "titulo": "Conexões",
+     "icone": "ferramentas",
+     "em": 10,
+     "linhas": [
+      {
+       "texto": "Claude",
+       "icone": "ia",
+       "em": 12
+      },
+      {
+       "texto": "LinkedIn",
+       "icone": "pessoa",
+       "em": 15
+      }
+     ]
+    },
+    {
+     "titulo": "Skills",
+     "icone": "tarefas",
+     "em": 35,
+     "valor": 11,
+     "texto": "uma para cada trabalho"
+    },
+    {
+     "titulo": "Novo post",
+     "icone": "documento",
+     "em": 46,
+     "linhas": [
+      {
+       "texto": "21 ganchos para escolher",
+       "icone": "alvo",
+       "em": 58
+      },
+      {
+       "texto": "Texto pronto para revisar",
+       "icone": "documento"
+      }
+     ]
+    },
+    {
+     "titulo": "Comentários",
+     "icone": "chat",
+     "em": 61,
+     "baloes": [
+      {
+       "de": "pessoa",
+       "texto": "Post de outra pessoa",
+       "em": 64
+      },
+      {
+       "de": "ia",
+       "texto": "Comentário sugerido",
+       "em": 67
+      }
+     ]
+    },
+    {
+     "titulo": "Respostas",
+     "icone": "envio",
+     "em": 70,
+     "baloes": [
+      {
+       "de": "pessoa",
+       "texto": "Como você fez isso?",
+       "em": 73
+      },
+      {
+       "de": "ia",
+       "texto": "Vou te explicar.",
+       "em": 76
+      }
+     ]
+    },
+    {
+     "titulo": "Seu perfil",
+     "icone": "pessoa",
+     "em": 82,
+     "linhas": [
+      {
+       "texto": "Perfil otimizado",
+       "icone": "check",
+       "em": 85
+      }
+     ]
+    },
+    {
+     "titulo": "Humanizer",
+     "icone": "ia",
+     "em": 93,
+     "linhas": [
+      {
+       "texto": "Tira os travessões",
+       "icone": "x",
+       "em": 94
+      },
+      {
+       "texto": "Tira o texto genérico",
+       "icone": "x",
+       "em": 101
+      },
+      {
+       "texto": "Tira as palavras óbvias",
+       "icone": "x",
+       "em": 110
+      }
+     ]
+    },
+    {
+     "titulo": "Checagem",
+     "icone": "escudo",
+     "em": 118,
+     "valor": 5,
+     "texto": "checagens antes de publicar"
+    },
+    {
+     "titulo": "Publicar",
+     "icone": "olho",
+     "em": 128,
+     "linhas": [
+      {
+       "texto": "A palavra final é sua",
+       "icone": "pessoa",
+       "em": 129
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cenas": [
+  {
+   "de": 0,
+   "tipo": "rosto",
+   "atras": {
+    "texto": "LINKEDIN"
+   }
+  },
+  {
+   "de": 7,
+   "tipo": "aberta"
+  },
+  {
+   "de": 25,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 30,
+   "tipo": "aberta"
+  },
+  {
+   "de": 45,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 60,
+   "tipo": "aberta"
+  },
+  {
+   "de": 70,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 77,
+   "tipo": "aberta"
+  },
+  {
+   "de": 87,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 94,
+   "tipo": "aberta"
+  },
+  {
+   "de": 107,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 117,
+   "tipo": "aberta"
+  },
+  {
+   "de": 126,
+   "tipo": "aberta",
+   "zoom": true
+  },
+  {
+   "de": 139,
+   "tipo": "grafico",
+   "grafico": {
+    "tipo": "cta",
+    "texto": "Seu Nome",
+    "arroba": "@seuperfil",
+    "foto": "assets/avatar.jpg",
+    "clique": 152,
+    "comente": {
+     "texto": "LINKEDIN",
+     "em": 154
+    }
+   }
+  }
+ ]
+}
