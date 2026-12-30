@@ -23,7 +23,7 @@ https://github.com/fernandobiagioni2004-dev/editai-20-jeitos-de-editar
 Depois rode o instalador do meu sistema e me avise quando estiver tudo pronto.
 ```
 
-Depois, abra a pasta **EditAI** no Claude Code ou no Codex.
+Depois, feche o Claude Code ou o Codex, abra de novo e escolha a pasta **EditAI**. Sem reabrir, ele pode não achar o que acabou de ser instalado.
 
 ### Pelo terminal
 
@@ -47,7 +47,7 @@ No Windows (PowerShell):
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 ```
 
-Ele instala só o que faltar e, no fim, mostra uma lista com **ok** em cada item. Para conferir de novo a qualquer momento: `node core/conferir.mjs`.
+Ele instala só o que faltar e, no fim, mostra uma lista com **ok** em cada item. Para conferir de novo a qualquer momento: `node core/conferir.mjs`. No Windows, o item da legenda aparece como **aviso**: ela funciona, mas pode ficar um pouco fora do tempo da fala.
 
 ## Editar o primeiro vídeo
 
