@@ -1,8 +1,8 @@
 // O estilo e os sons, iguais para o vídeo em pé (montar.mjs) e deitado (montar-horizontal.mjs).
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import { animacoes, semQuique, usarAnimacao } from "../components/base.mjs";
-import { acharEstilo, acharFonte, falhar, lerJson, listarEstilos, naSkill, r2, RAIZ, s3 } from "./util.mjs";
+import { acharArquivo, acharEstilo, acharFonte, falhar, lerJson, listarEstilos, naSkill, r2, RAIZ, s3 } from "./util.mjs";
 
 export function abrirEstilo(plano, pasta, W, H) {
   const formato = lerJson(join(RAIZ, "formats", plano.formato, "config.json"));
@@ -80,8 +80,9 @@ export function montarSons(sons, cfg, pasta, TOTAL) {
     return `<audio id="som${k}" class="clip" src="assets/sfx/${arq}" data-start="${s3(s.t)}" data-duration="${s3(d)}" data-track-index="${10 + (k % 3)}" data-volume="${r2(vol * (s.vol ?? 1) * cfg.efeitosSonoros * 2)}"></audio>`;
   });
   if (cfg.musica) {
-    if (!existsSync(cfg.musica)) falhar(`Não achei a música "${cfg.musica}".`);
-    copyFileSync(cfg.musica, join(pasta, "assets", basename(cfg.musica)));
+    const musica = acharArquivo(cfg.musica);
+    if (!musica) falhar(`Não achei a música "${cfg.musica}".`);
+    copyFileSync(musica, join(pasta, "assets", basename(cfg.musica)));
     audios.push(`<audio id="musica" class="clip" src="assets/${basename(cfg.musica)}" data-start="0" data-duration="${TOTAL}" data-track-index="14" data-volume="${cfg.volumeMusica}" data-fade-out="1.2"></audio>`);
   }
 

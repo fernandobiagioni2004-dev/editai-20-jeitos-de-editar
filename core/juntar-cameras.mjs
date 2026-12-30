@@ -4,14 +4,14 @@
 // Câmera deitada: diga onde a pessoa está na largura com bia=arquivo.mp4@0.4
 import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { falhar, gravarJson, lerJson, pastaProjeto, r2, RAIZ, rodar, s3 } from "./util.mjs";
+import { acharArquivo, falhar, gravarJson, lerJson, pastaProjeto, r2, RAIZ, rodar, s3 } from "./util.mjs";
 
 const args = process.argv.slice(2), nome = args[0], cams = args.filter((a) => /^[\p{L}\d-]+=/u.test(a)).map((a) => { const [quem, r] = [a.slice(0, a.indexOf("=")), a.slice(a.indexOf("=") + 1)], [arq, c] = r.split("@"); return { quem, arq, centro: Number(c ?? 0.5) }; });
 if (!nome || cams.length !== 2) falhar("Informe o nome e as duas câmeras. Ex.: node core/juntar-cameras.mjs papo ana=entrada/ana.mp4 rui=entrada/rui.mp4");
 const pasta = pastaProjeto(nome), TX = 8000, P = 80; // janelas de 10 ms
 mkdirSync(join(pasta, "assets"), { recursive: true });
 for (const c of cams) {
-  if (!existsSync(c.arq)) falhar(`Não achei o vídeo "${c.arq}".`);
+  c.arq = acharArquivo(c.arq) ?? falhar(`Não achei o vídeo "${c.arq}".`);
   const b = rodar("ffmpeg", ["-v", "error", "-i", c.arq, "-vn", "-ar", String(TX), "-ac", "1", "-f", "s16le", "-"], { encoding: "buffer" }).stdout;
   const x = new Int16Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~1)));
   c.som = Float32Array.from({ length: Math.floor(x.length / P) }, (_, i) => { let s = 0; for (let k = 0; k < P; k++) s += x[i * P + k] ** 2; return Math.sqrt(s / P); });

@@ -15,25 +15,36 @@ O instalador cuida do resto: Node.js, FFmpeg e HyperFrames.
 
 ### Jeito mais fácil: peça para a IA
 
-Abra o Claude Code ou o Codex na pasta Documentos e cole:
+1. Abra o Claude Code ou o Codex em qualquer pasta.
+2. Copie o pedido abaixo inteiro, cole na conversa e envie.
+3. Aceite as permissões que ele pedir. A primeira vez leva alguns minutos, porque baixa os programas de vídeo.
+4. Quando terminar, **feche o Claude Code ou o Codex e abra de novo**. Sem isso, o comando não aparece.
 
 ```text
-Baixe o EditAI para uma pasta chamada EditAI:
-https://github.com/fernandobiagioni2004-dev/editai-20-jeitos-de-editar
-Depois rode o instalador do meu sistema e me avise quando estiver tudo pronto.
-```
+Quero instalar o EditAI neste computador, ou atualizar se ele já estiver aqui. Cuide de tudo e só me chame quando precisar da minha senha ou de um "sim".
 
-Depois, feche o Claude Code ou o Codex, abra de novo e escolha a pasta **EditAI**. Sem reabrir, ele pode não achar o que acabou de ser instalado.
+1. Veja qual é o meu sistema e se tenho o Git. Se faltar, instale: no Windows, com o winget; no Mac, com as ferramentas de linha de comando da Apple.
+2. Na minha pasta pessoal, procure a pasta EditAI.
+   - Se ela não existir, baixe com: git clone https://github.com/fernandobiagioni2004-dev/editai-20-jeitos-de-editar.git EditAI
+   - Se ela já existir, entre nela e rode: git pull --ff-only
+   - Não apague nada meu. Se o git pull reclamar de arquivos alterados, pare e me explique.
+3. Dentro da pasta EditAI, rode o instalador e espere até o fim. Ele pode levar vários minutos.
+   - Mac: bash instalar.sh
+   - Windows: powershell -ExecutionPolicy Bypass -File .\instalar.ps1
+4. Se o instalador parar, leia o que ele pediu, resolva e rode de novo. Se for algo que só eu posso fazer, como instalar o Homebrew no Mac, me diga o passo exato.
+5. No fim, rode node core/conferir.mjs dentro da pasta EditAI e me mostre a lista. Tudo precisa estar "ok"; só a legenda pode aparecer como "aviso".
+6. Termine me lembrando de fechar e abrir este programa antes de usar o /editai.
+```
 
 ### Pelo terminal
 
-**1. Baixe.** Clique em **Code > Download ZIP** nesta página e extraia tudo, ou use o Git:
+**1. Baixe** para a sua pasta pessoal. Use o Git, ou clique em **Code > Download ZIP** nesta página e extraia tudo:
 
 ```bash
 git clone https://github.com/fernandobiagioni2004-dev/editai-20-jeitos-de-editar.git EditAI
 ```
 
-**2. Rode o instalador dentro da pasta.**
+**2. Rode o instalador dentro da pasta EditAI.**
 
 No Mac:
 
@@ -47,16 +58,27 @@ No Windows (PowerShell):
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 ```
 
-Ele instala só o que faltar e, no fim, mostra uma lista com **ok** em cada item. Para conferir de novo a qualquer momento: `node core/conferir.mjs`. No Windows, o item da legenda aparece como **aviso**: ela funciona, mas pode ficar um pouco fora do tempo da fala.
+Ele instala só o que faltar, coloca os comandos no Claude Code e no Codex e, no fim, mostra uma lista com **ok** em cada item. Para conferir de novo, rode `node core/conferir.mjs` na pasta EditAI. No Windows, o item da legenda aparece como **aviso**: ela funciona, mas pode ficar um pouco fora do tempo da fala.
 
-## Editar o primeiro vídeo
+Não mude a pasta EditAI de lugar depois de instalar. Se mudar, rode o instalador de novo.
 
-1. Abra a pasta **EditAI** no Claude Code e digite `/editai`. No Codex, `$editai`. Também funciona pedir: "abra o painel do EditAI".
-2. O painel abre no navegador. Arraste a sua gravação, escolha o formato e o estilo e clique em **Começar a edição**.
-3. A IA monta e mostra a prévia. Peça o que quiser: "aumenta a legenda", "tira o som desse trecho".
-4. Gostou? Diga **pode exportar**. O vídeo aparece na pasta `saida`.
+## Editar um vídeo
 
-Sem gravação agora? Alguns formatos trazem uma para treinar, em `formats/<formato>/bruto`.
+1. Crie uma pasta para o vídeo, em qualquer lugar do computador, e coloque a gravação dentro.
+2. Abra essa pasta no Claude Code ou no Codex e chame o EditAI:
+
+| Onde | O que digitar | Já sabe o formato? |
+|---|---|---|
+| Claude Code | `/editai` | `/editai-checklist` |
+| Codex | `$editai` | `$editai-checklist` |
+
+Nos dois também funciona escrever: "edita este vídeo com o EditAI".
+
+3. O painel abre no navegador. Escolha a gravação, o formato e o estilo e clique em **Começar a edição**.
+4. A IA monta e mostra a prévia. Peça o que quiser: "aumenta a legenda", "tira o som desse trecho".
+5. Gostou? Diga **pode exportar**. O vídeo aparece em `saida`, na pasta do vídeo.
+
+Sem gravação agora? Alguns formatos trazem uma para treinar, em `formats/<formato>/bruto`, na pasta EditAI.
 
 ## Os 20 formatos
 
@@ -91,13 +113,19 @@ Todo formato funciona em qualquer estilo: Claro, EditAI, Grafite, Impacto e Pixe
 
 ## Atualizar
 
-Baixou com o Git? Rode `git pull` na pasta. Baixou o ZIP? Extraia a versão nova em outra pasta e copie para ela as suas pastas `entrada`, `projetos` e `saida`. As suas marcas ficam guardadas fora do pacote e continuam lá.
+Cole o mesmo pedido de instalação. Ele baixa a versão nova e atualiza os comandos. Os seus vídeos e as suas marcas ficam fora da pasta EditAI e não são tocados.
+
+Baixou o ZIP? Troque a pasta EditAI pela nova, no mesmo lugar, e rode o instalador.
+
+## Desinstalar
+
+Rode `node core/comandos.mjs --remover` na pasta EditAI e depois apague a pasta.
 
 ## Se algo der errado
 
 | O que aconteceu | O que fazer |
 |---|---|
-| `/editai` não aparece | Você abriu outra pasta. Abra a pasta **EditAI**, a que tem o `CATALOGO.html`, e reinicie o Claude Code |
+| `/editai` não aparece | Feche o Claude Code ou o Codex e abra de novo. Se continuar, rode o instalador outra vez |
 | "Não encontrei o programa" | Rode o instalador de novo e abra outra janela do Claude Code |
 | A primeira edição demora | É normal: ele baixa o que entende a sua fala. Só acontece uma vez |
 | Outra coisa | Cole a mensagem na conversa e peça: "confira a instalação do EditAI" |

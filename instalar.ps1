@@ -29,8 +29,8 @@ if (-not (Node-Ok)) { Instala 'OpenJS.NodeJS.LTS' 'o Node.js' }
 if (-not (Node-Ok)) { Write-Host "`nFeche esta janela, abra outra e rode o instalador de novo. Se repetir, baixe o Node.js em https://nodejs.org"; exit 1 }
 if (-not (Tem ffmpeg)) { Instala 'Gyan.FFmpeg' 'o FFmpeg' }
 
-& node core/conferir.mjs | Out-Null
-if ($LASTEXITCODE -ne 0) {
+$motor = 'skills\hyperframes\scripts\plugin-cli.mjs'
+if (-not (Test-Path (Join-Path $HOME ".claude\$motor")) -and -not (Test-Path (Join-Path $HOME ".agents\$motor"))) {
   Write-Host "`nInstalando o HyperFrames..."
   New-Item -ItemType Directory -Force -Path (Join-Path $HOME '.claude') | Out-Null
   Push-Location $HOME
@@ -41,9 +41,12 @@ if ($LASTEXITCODE -ne 0) {
   if ($deu -ne 0) { Get-Content $registro | Where-Object { $_ -notmatch 'npm warn' } | Select-Object -Last 15 }
   if ($deu -ne 0) { Write-Host "`nO HyperFrames nao instalou. Confira a internet e rode de novo."; exit 1 }
 }
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+Write-Host "`nColocando os comandos do EditAI no Claude Code e no Codex..."
+& node core/comandos.mjs
+if ($LASTEXITCODE -ne 0) { exit 1 }
 Write-Host "`nBaixando o navegador que grava o video (so na primeira vez)..."
 & node core/navegador.mjs
 if ($LASTEXITCODE -ne 0) { Write-Host 'Nao baixou agora. Ele baixa sozinho na primeira edicao.' }
-[Console]::OutputEncoding = [Text.Encoding]::UTF8
 & node core/conferir.mjs
 exit $LASTEXITCODE

@@ -7,11 +7,13 @@ import http from "node:http";
 import { basename, extname, join, relative } from "node:path";
 import { contraste, coresDaMarca, LETRAS } from "./cores.mjs";
 import { GRUPOS, lerFormatos } from "./formatos.mjs";
-import { acharEstilo, falhar, gravarJson, lerJson, listarEstilos, MINHA, naSkill, RAIZ } from "./util.mjs";
+import { acharEstilo, falhar, gravarJson, lerJson, listarEstilos, MINHA, naSkill, RAIZ, TRABALHO } from "./util.mjs";
 
 const opcao = (n) => { const i = process.argv.indexOf("--" + n); return i < 0 ? null : process.argv[i + 1] ?? ""; };
-const ESCOLHAS = join(RAIZ, "projetos", "escolhas.json"), MUSICAS = join(RAIZ, "projetos", "_musicas"), IMAGENS = join(RAIZ, "projetos", "_imagens"), ENTRADA = join(RAIZ, "entrada");
-const VIDEO = /\.(mp4|mov|m4v|mkv|webm)$/i, AUDIO = /\.(mp3|wav|m4a|aac|flac)$/i, IMAGEM = /\.(png|jpe?g|webp)$/i, FONTE = /\.(woff2?|ttf|otf)$/i, FONTES = join(MINHA, "fontes"), VIVO = join(RAIZ, "projetos", "_vivo");
+const PROJETOS = join(TRABALHO, "projetos"), ESCOLHAS = join(PROJETOS, "escolhas.json"), ULTIMA = join(MINHA, "ultima.json"), MUSICAS = join(PROJETOS, "_musicas"), IMAGENS = join(PROJETOS, "_imagens"), ENTRADA = join(TRABALHO, "entrada");
+// Fora do pacote, a gravação pode estar solta na pasta que a pessoa abriu.
+const SOLTA = TRABALHO !== RAIZ, DO_PACOTE = ["entrada", "projetos", "saida"];
+const VIDEO = /\.(mp4|mov|m4v|mkv|webm)$/i, AUDIO = /\.(mp3|wav|m4a|aac|flac)$/i, IMAGEM = /\.(png|jpe?g|webp)$/i, FONTE = /\.(woff2?|ttf|otf)$/i, FONTES = join(MINHA, "fontes"), VIVO = join(PROJETOS, "_vivo");
 
 // O que cada formato pede além de uma gravação só.
 const PEDE = {
@@ -66,7 +68,7 @@ const formatos = lerFormatos().map(({ pasta, nome, n, num, objetivo, grave, pron
 const fixo = opcao("formato");
 if (fixo && !formatos.some((f) => f.pasta === fixo)) falhar(`O formato "${fixo}" não existe.`);
 
-const guardados = (dir, re) => (existsSync(dir) ? readdirSync(dir).filter((f) => re.test(f)).map((f) => ({ nome: f, arq: relative(RAIZ, join(dir, f)).replace(/\\/g, "/") })) : []);
+const guardados = (dir, re) => (existsSync(dir) ? readdirSync(dir).filter((f) => re.test(f)).map((f) => ({ nome: f, arq: relative(TRABALHO, join(dir, f)).replace(/\\/g, "/") })) : []);
 const FALTAM = [...["ffmpeg", "ffprobe"].filter((p) => spawnSync(p, ["-version"]).error), ...(naSkill("hyperframes/scripts/plugin-cli.mjs") ? [] : ["HyperFrames"])];
 const lidos = new Map();
 function medir(arq) {
@@ -81,14 +83,15 @@ function medir(arq) {
   return lidos.get(chave);
 }
 function dados() {
-  const itens = existsSync(ENTRADA) ? readdirSync(ENTRADA, { withFileTypes: true }).filter((e) => !e.name.startsWith(".")) : [];
-  const arquivos = (re) => itens.filter((e) => e.isFile() && re.test(e.name)).map((e) => ({ nome: e.name, arq: "entrada/" + e.name, quando: statSync(join(ENTRADA, e.name)).mtimeMs, ...medir(join(ENTRADA, e.name)) })).sort((a, b) => b.quando - a.quando);
+  const ler = (dir, antes) => { try { return readdirSync(dir, { withFileTypes: true }).filter((e) => !e.name.startsWith(".")).map((e) => ({ nome: e.name, arq: antes + e.name, cheio: join(dir, e.name), arquivo: e.isFile(), pasta: e.isDirectory() })); } catch { return []; } };
+  const itens = [...ler(ENTRADA, "entrada/"), ...(SOLTA ? ler(TRABALHO, "").filter((e) => !DO_PACOTE.includes(e.nome)) : [])];
+  const arquivos = (re) => itens.filter((e) => e.arquivo && re.test(e.nome)).map((e) => ({ nome: e.nome, arq: e.arq, quando: statSync(e.cheio).mtimeMs, ...medir(e.cheio) })).sort((a, b) => b.quando - a.quando);
   const estilos = listarEstilos().flatMap(({ id, arq, meu }) => { try { const e = lerJson(arq); return [{ id, meu, nome: e.nome, descricao: e.descricao, cores: e.cores, pixel: e.visual === "pixel" }]; } catch { return []; } })
     .sort((a, b) => b.meu - a.meu || (b.id === "editai") - (a.id === "editai"));
   let ultima = null;
-  try { ultima = lerJson(ESCOLHAS); } catch { /* primeira vez */ }
+  try { ultima = lerJson(existsSync(ESCOLHAS) ? ESCOLHAS : ULTIMA); } catch { /* primeira vez */ }
   return { grupos: GRUPOS.map(([g]) => g), formatos, estilos, fixo, ultima, videos: arquivos(VIDEO), sons: arquivos(AUDIO),
-    pastas: itens.filter((e) => e.isDirectory()).map((e) => ({ nome: e.name, arq: "entrada/" + e.name, paginas: readdirSync(join(ENTRADA, e.name)).filter((f) => IMAGEM.test(f)).length })).filter((p) => p.paginas),
+    pastas: itens.filter((e) => e.pasta).map((e) => ({ nome: e.nome, arq: e.arq, paginas: ler(e.cheio, "").filter((f) => IMAGEM.test(f.nome)).length })).filter((p) => p.paginas),
     trilhas: TRILHAS, musicas: guardados(MUSICAS, AUDIO), fontes: existsSync(FONTES) ? readdirSync(FONTES).filter((f) => FONTE.test(f)) : [], imagens: guardados(IMAGENS, IMAGEM), faltam: FALTAM };
 }
 
@@ -137,8 +140,9 @@ function achar(caminho) {
   // Fontes da pessoa e as que a prévia ao vivo copiou.
   const [, onde, nome] = /^(vivo\/assets\/fonts|minhas-fontes)\/([^/]+)$/.exec(p) || [];
   if (nome) { const f = join(onde === "minhas-fontes" ? FONTES : join(VIVO, "assets", "fonts"), nome); return FONTE.test(nome) && existsSync(f) ? f : null; }
-  const livre = /^(painel\/[\w-]+\.(html|css|js)|painel\/letras\/[\w-]+\.woff2|core\/cores\.mjs)$/.test(p) || /^assets\/(marca-editai\.svg|fonts\/[\w-]+\.woff2|trilhas\/[\w-]+\.mp3)$/.test(p) || /^formats\/[\w-]+\/(preview\.mp4|capa\.jpg|estilos\/[\w-]+\.(mp4|jpg))$/.test(p) || (/^(entrada|projetos\/_musicas)\/[^/]+$/.test(p) && (VIDEO.test(p) || AUDIO.test(p))) || (/^projetos\/_imagens\/[^/]+$/.test(p) && IMAGEM.test(p));
-  const arq = join(RAIZ, p);
+  const doVideo = (/^(entrada|projetos\/_musicas)\/[^/]+$/.test(p) && (VIDEO.test(p) || AUDIO.test(p))) || (/^projetos\/_imagens\/[^/]+$/.test(p) && IMAGEM.test(p)) || (SOLTA && /^[^/.][^/]*$/.test(p) && (VIDEO.test(p) || AUDIO.test(p)));
+  const livre = doVideo || /^(painel\/[\w-]+\.(html|css|js)|painel\/letras\/[\w-]+\.woff2|core\/cores\.mjs)$/.test(p) || /^assets\/(marca-editai\.svg|fonts\/[\w-]+\.woff2|trilhas\/[\w-]+\.mp3)$/.test(p) || /^formats\/[\w-]+\/(preview\.mp4|capa\.jpg|estilos\/[\w-]+\.(mp4|jpg))$/.test(p);
+  const arq = join(doVideo ? TRABALHO : RAIZ, p);
   return livre && existsSync(arq) && statSync(arq).isFile() ? arq : null;
 }
 function enviar(req, res, arq) {
@@ -179,7 +183,7 @@ const servidor = http.createServer((req, res) => {
     req.on("data", (c) => { peso += c.length; if (peso > mb * 1e6 && !res.headersSent) fim(`Esse arquivo passa de ${mb} MB.`); });
     req.on("aborted", () => fim("O envio parou no meio."));
     s.on("error", () => fim("Não consegui guardar o arquivo."));
-    s.on("finish", () => { if (!res.headersSent) json(res, 200, { arq: relative(RAIZ, alvo).replace(/\\/g, "/"), nome: basename(alvo) }); });
+    s.on("finish", () => { if (!res.headersSent) json(res, 200, { arq: relative(TRABALHO, alvo).replace(/\\/g, "/"), nome: basename(alvo) }); });
     return req.pipe(s);
   }
   if (url.pathname === "/api/vivo") {
@@ -197,8 +201,8 @@ const servidor = http.createServer((req, res) => {
       let r;
       try { r = conferir(JSON.parse(corpo)); } catch { r = "Não entendi as escolhas. Atualize a página e tente de novo."; }
       if (typeof r === "string") return json(res, 400, { erro: r });
-      mkdirSync(join(RAIZ, "projetos"), { recursive: true });
-      gravarJson(ESCOLHAS, r); json(res, 200, {}); sair("ESCOLHAS projetos/escolhas.json", 0);
+      mkdirSync(PROJETOS, { recursive: true }); mkdirSync(MINHA, { recursive: true });
+      gravarJson(ESCOLHAS, r); gravarJson(ULTIMA, r); json(res, 200, {}); sair("ESCOLHAS projetos/escolhas.json", 0);
     });
   }
   res.writeHead(404); res.end();

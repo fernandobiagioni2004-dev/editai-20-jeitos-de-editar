@@ -27,13 +27,15 @@ node_ok || { diz "Falta o Node.js 22.19 ou mais novo. Baixe em https://nodejs.or
 
 # O HyperFrames instala as skills nos agentes que encontrar no computador.
 pasta="$PWD"
-if ! node core/conferir.mjs >/dev/null 2>&1; then
+if ! [ -f "$HOME/.claude/skills/hyperframes/scripts/plugin-cli.mjs" ] && ! [ -f "$HOME/.agents/skills/hyperframes/scripts/plugin-cli.mjs" ]; then
   diz "Instalando o HyperFrames..."
   mkdir -p "$HOME/.claude"
   registro="$(mktemp)"
   (cd "$HOME" && npx -y hyperframes skills </dev/null >"$registro" 2>&1) || { tail -n 15 "$registro"; diz "O HyperFrames nao instalou. Confira a internet e rode de novo."; exit 1; }
 fi
 cd "$pasta" || exit 1
+diz "Colocando os comandos do EditAI no Claude Code e no Codex..."
+node core/comandos.mjs || exit 1
 diz "Baixando o navegador que grava o video (so na primeira vez)..."
 node core/navegador.mjs || echo "Nao baixou agora. Ele baixa sozinho na primeira edicao."
 node core/conferir.mjs

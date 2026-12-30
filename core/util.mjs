@@ -2,11 +2,22 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-export const pastaProjeto = (nome) => join(RAIZ, "projetos", nome);
+/** A pasta do vídeo: a que a pessoa abriu. Dentro do pacote, é a do próprio pacote; dentro de projetos/<nome>, sobe até a do vídeo. */
+function pastaDeTrabalho() {
+  if (process.env.EDITAI_TRABALHO) return resolve(process.env.EDITAI_TRABALHO);
+  const aqui = process.cwd(), rel = relative(RAIZ, aqui);
+  if (!rel.startsWith("..") && !isAbsolute(rel)) return RAIZ;
+  for (let p = aqui; dirname(p) !== p; p = dirname(p)) if (basename(dirname(p)) === "projetos" && ["palavras.json", "plano.json"].some((f) => existsSync(join(p, f)))) return dirname(dirname(p));
+  return aqui;
+}
+export const TRABALHO = pastaDeTrabalho();
+export const pastaProjeto = (nome) => join(TRABALHO, "projetos", nome);
+/** Acha um arquivo citado no plano ou no comando: na pasta do vídeo ou no pacote (as trilhas, por exemplo). */
+export const acharArquivo = (a) => [resolve(a), join(TRABALHO, a), join(RAIZ, a)].find(existsSync);
 export const lerJson = (arq) => JSON.parse(readFileSync(arq, "utf8"));
 export const gravarJson = (arq, dado) => writeFileSync(arq, JSON.stringify(dado, null, 1) + "\n");
 export const r2 = (n) => Math.round(n * 100) / 100;

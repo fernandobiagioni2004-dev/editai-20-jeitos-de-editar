@@ -6,14 +6,14 @@
 // Aceita também só o áudio de uma narração.
 // 1) tira as pausas e os trechos marcados; 2) transcreve o vídeo JÁ cortado.
 // A ordem importa: transcrito com pausas, o Whisper espalha o tempo das palavras por cima do silêncio.
-import { existsSync, mkdirSync } from "node:fs";
+import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { falhar, gravarJson, pastaProjeto, r2, rodar } from "./util.mjs";
+import { acharArquivo, falhar, gravarJson, pastaProjeto, r2, rodar } from "./util.mjs";
 import { transcrever } from "./transcrever.mjs";
 
-const [video, nome, ...resto] = process.argv.slice(2);
-if (!video || !nome) falhar("Informe o vídeo e o nome do projeto. Ex.: node core/cortar.mjs entrada/meu-video.mp4 meu-video");
-if (!existsSync(video)) falhar(`Não achei o vídeo "${video}". Ele está na pasta entrada/?`);
+const [pedido, nome, ...resto] = process.argv.slice(2);
+if (!pedido || !nome) falhar("Informe o vídeo e o nome do projeto. Ex.: node core/cortar.mjs entrada/meu-video.mp4 meu-video");
+const video = acharArquivo(pedido) ?? falhar(`Não achei o vídeo "${pedido}". Ele está na pasta que você abriu?`);
 const op = (chave, padrao) => { const i = resto.indexOf("--" + chave); return i < 0 ? padrao : resto[i + 1]; };
 const PAUSA = Number(op("pausa", 0.28)), FOLGA = 0.08, MINIMO = 0.35;
 const REMOVER = op("remover", "").split(",").filter(Boolean).map((t) => t.split("-").map(Number));

@@ -1,7 +1,7 @@
 // Uso: node core/montar.mjs <nome-do-projeto>
 // Lê palavras.json (corte) + plano.json (decisões da IA) e escreve o projeto do HyperFrames.
 // O plano só cita NÚMEROS DE PALAVRA, nunca segundos: mudou o corte, a animação acompanha.
-import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import * as pecas from "../components/fixos.mjs";
@@ -10,14 +10,21 @@ import * as basicos from "../components/graficos.mjs";
 import * as novos from "../components/novos.mjs";
 import * as pixel from "../components/pixel.mjs";
 import { abrirEstilo, montarSons } from "./estilo.mjs";
-import { falhar, hyperframes, lerJson, pastaProjeto, r2, rodar, s3 } from "./util.mjs";
+import { falhar, hyperframes, lerJson, pastaProjeto, r2, RAIZ, rodar, s3 } from "./util.mjs";
 
 const nome = process.argv[2];
 if (!nome) falhar("Informe o nome do projeto. Ex.: node core/montar.mjs meu-video");
 const pasta = pastaProjeto(nome), W = 1080, H = 1920, FPS = 30;
 for (const a of ["palavras.json", "plano.json"]) if (!existsSync(join(pasta, a))) falhar(`Falta o arquivo ${a} em projetos/${nome}/.`);
 // Cenas feitas sob medida para este vídeo: funções iguais às de components/, em projetos/<nome>/cenas.mjs.
-const proprias = existsSync(join(pasta, "cenas.mjs")) ? await import(pathToFileURL(join(pasta, "cenas.mjs"))) : {};
+// O projeto pode estar em qualquer pasta do computador: "../../components/" sempre aponta para o pacote.
+async function lerCenas() {
+  const arq = join(pasta, "cenas.mjs"), copia = join(pasta, ".cenas.mjs");
+  if (!existsSync(arq)) return {};
+  writeFileSync(copia, readFileSync(arq, "utf8").replace(/(["'])(?:\.\.\/)+(components|core)\//g, (_, q, p) => q + pathToFileURL(join(RAIZ, p)).href + "/"));
+  try { return await import(pathToFileURL(copia)); } finally { rmSync(copia); }
+}
+const proprias = await lerCenas();
 const { SPRITES, sprite, ...pecasPixel } = pixel;
 const { TRAS, ...deFundo } = fundo, graficos = { ...basicos, ...pecas, ...novos, ...pecasPixel, ...deFundo, ...proprias };
 const corte = lerJson(join(pasta, "palavras.json")), plano = lerJson(join(pasta, "plano.json"));
