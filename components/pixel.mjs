@@ -120,7 +120,7 @@ export function medidor({ c, id, t, dur, alt, esc }) {
     html: `<div class="me"><div id="${id}-s">${sprite(c.sprite || "robo", baixo ? 280 : 380)}</div><div class="mh"><i>${esc(c.titulo)}</i><div class="mb"><div id="${id}-b"></div></div></div>${Array.from({ length: 9 }, (_, i) => `<div class="mm" id="${id}-m${i}">${sprite("moeda", 72)}</div>`).join("")}</div>`,
     js: surge(`#${id}-s`, 0.03) + balanca(`#${id}-s`, dur, 10, 0.3) + `tl.fromTo("#${id}-b",{clipPath:"inset(92% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:${f2(d)},ease:"steps(14)"},${a});`
       + Array.from({ length: 9 }, (_, i) => { const q = f2(Math.min(dur - 0.2, k + i * 0.09)), x = -120 - (i * 137 % 460), y = H * 0.55 + (i * 71 % 210); return `tl.set("#${id}-m${i}",{opacity:1},${q});tl.to("#${id}-m${i}",{keyframes:[{x:${Math.round(x * 0.45)},y:-90,duration:.24,ease:"steps(4)"},{x:${x},y:${Math.round(y)},duration:.4,ease:"steps(7)"}]},${q});`; }).join(""),
-    sons: [{ t: a, tipo: "pop" }, { t: k, tipo: "impacto" }],
+    sons: [{ t: a, tipo: "pop" }, { t: k, tipo: "ganho" }],
   };
 }
 

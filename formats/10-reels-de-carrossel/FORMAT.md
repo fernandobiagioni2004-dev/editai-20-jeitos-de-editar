@@ -5,7 +5,7 @@
 **Saída:** MP4 1080×1920, 30 fps, por volta de −15 LUFS.
 
 ## Preparo
-1. Corte a narração: `node core/cortar.mjs entrada/narracao.wav <nome>`. Sem narração, a pessoa pode gravar com o celular ou usar `core/apresentador.mjs`, que gera a voz no computador.
+1. Corte a narração: `node core/cortar.mjs entrada/narracao.wav <nome>`. Sem narração, peça para a pessoa gravar com o celular: um áudio falado de uma vez já serve.
 2. Copie as páginas para `projetos/<nome>/assets/`.
 
 ## Estrutura

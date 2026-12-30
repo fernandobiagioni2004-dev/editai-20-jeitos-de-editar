@@ -11,7 +11,7 @@ const itens = [
   ["HyperFrames (desenha e grava o vídeo)", !!naSkill("hyperframes/scripts/plugin-cli.mjs"), "npx -y hyperframes skills"],
   ["Efeitos sonoros", !!naSkill("media-use/audio/assets/sfx/pop.mp3"), "npx -y hyperframes skills"],
   ["Comandos do EditAI em qualquer pasta", !!naSkill("editai/SKILL.md"), `node "${RAIZ}/core/comandos.mjs"`],
-  ["Legenda no tempo exato (whisper)", tem("whisper-cli", "--help"), mac ? "brew install whisper-cpp" : "Opcional. Sem ele, a legenda pode ficar até 0,8 s fora do tempo.", true],
+  ["Legenda no tempo exato (whisper)", spawnSync("whisper-cli", ["--help"], { encoding: "utf8" }).status === 0, mac ? "brew install whisper-cpp" : win ? "Rode o instalador (instalar.ps1) de novo. Sem ele, a legenda pode ficar até 0,8 s fora do tempo." : "Opcional. Sem ele, a legenda pode ficar até 0,8 s fora do tempo.", true],
 ];
 console.log("\nEditAI: conferindo o computador\n");
 for (const [nome, ok, como, opcional] of itens) console.log(`  ${ok ? "ok    " : opcional ? "aviso " : "FALTA "} ${nome}${ok ? "" : `\n          ${como}`}`);

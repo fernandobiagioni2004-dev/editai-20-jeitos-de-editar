@@ -20,6 +20,7 @@ Corte com `--deitado` se a gravação for deitada. Monte com `node core/montar-h
 - Não passe de 15 segundos no mesmo desenho de tela.
 - De 3 a 6 capítulos, com nome de até 4 palavras.
 - Gráfico só com o que foi dito.
+- Na exportação saem também a legenda em arquivo (`.srt`) e os capítulos prontos para a descrição (`-capitulos.txt`). O YouTube só aceita capítulos se forem 3 ou mais, o primeiro no zero e cada um com pelo menos 10 segundos.
 
 ## Aparência
 Vem de `estilos/<nome>.json`. O formato não define cor, fonte nem jeito de animar.

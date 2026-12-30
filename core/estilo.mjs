@@ -1,15 +1,19 @@
 // O estilo e os sons, iguais para o vídeo em pé (montar.mjs) e deitado (montar-horizontal.mjs).
-import { copyFileSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
 import { animacoes, semQuique, usarAnimacao } from "../components/base.mjs";
-import { acharArquivo, acharEstilo, acharFonte, falhar, lerJson, listarEstilos, naSkill, r2, RAIZ, s3 } from "./util.mjs";
+import { PESO, prepararEfeito, volumeDo } from "./efeitos.mjs";
+import { lerGosto } from "./gosto.mjs";
+import { medirSom, medirVideo, segundos } from "./midia.mjs";
+import { acharArquivo, acharEstilo, acharFonte, falhar, lerJson, listarEstilos, r2, RAIZ, rodar, s3 } from "./util.mjs";
 
 export function abrirEstilo(plano, pasta, W, H) {
   const formato = lerJson(join(RAIZ, "formats", plano.formato, "config.json"));
-  // Três camadas, a de baixo vence: formato (padrão) < estilo (a cara da marca) < preferencias (só este vídeo).
+  // A de baixo vence: formato (padrão) < estilo (a cara da marca) < gosto (o que a pessoa pediu para repetir sempre) < preferencias (só este vídeo).
   const nomeEstilo = plano.estilo || "editai", arqEstilo = acharEstilo(nomeEstilo);
   if (!arqEstilo) falhar(`O estilo "${nomeEstilo}" não existe. Prontos: ${listarEstilos().map((e) => e.id).join(", ")}.`);
-  const cfg = [lerJson(arqEstilo), plano.preferencias || {}].reduce((a, b) => ({ ...a, ...b, cores: { ...a.cores, ...b.cores }, fontes: { ...a.fontes, ...b.fontes }, legenda: { ...a.legenda, ...b.legenda } }), formato);
+  const cfg = [lerJson(arqEstilo), lerGosto(plano.formato, nomeEstilo), plano.preferencias || {}].reduce((a, b) => ({ ...a, ...b, cores: { ...a.cores, ...b.cores }, fontes: { ...a.fontes, ...b.fontes }, legenda: { ...a.legenda, ...b.legenda } }), formato);
   const opcao = (chave, valor, validas) => validas.includes(valor) || falhar(`No estilo, "${chave}" não pode ser "${valor}". Use: ${validas.join(", ")}.`);
   opcao("animacao", cfg.animacao, animacoes);
   opcao("transicao", cfg.transicao, ["painel", "corte"]);
@@ -65,26 +69,33 @@ window.__timelines["${id}"]=tl;
   return { cfg, nomeEstilo, FONTES, VARS, FUNDOS, sub, esc };
 }
 
-export function montarSons(sons, cfg, pasta, TOTAL) {
-  // ---------- efeitos sonoros: no máximo um a cada 0,8 s ----------
-  const ARQ = { pop: ["pop.mp3", 0.3], clique: ["click-soft.mp3", 0.5], passagem: ["whoosh-short.mp3", 0.26], impacto: ["impact-bass-1.mp3", 0.4] }, PESO = { impacto: 3, passagem: 2, clique: 1, pop: 1 };
-  const usados = [];
-  if (cfg.efeitosSonoros > 0) for (const s of sons.filter((x) => !cfg.soPrincipais || PESO[x.tipo] > 1).sort((a, b) => PESO[b.tipo] - PESO[a.tipo] || a.t - b.t)) if (usados.every((u) => Math.abs(u.t - s.t) >= 0.8)) usados.push(s);
-  usados.sort((a, b) => a.t - b.t);
-  mkdirSync(join(pasta, "assets", "sfx"), { recursive: true });
-  const audios = usados.map((s, k) => {
-    const [arq, vol] = ARQ[s.tipo], de = naSkill("media-use/audio/assets/sfx/" + arq);
-    if (!de) return "";
-    copyFileSync(de, join(pasta, "assets", "sfx", arq));
-    const d = Math.min({ impacto: 1.2, pop: 0.6, clique: 0.36, passagem: 0.55 }[s.tipo], TOTAL - s.t);
-    return `<audio id="som${k}" class="clip" src="assets/sfx/${arq}" data-start="${s3(s.t)}" data-duration="${s3(d)}" data-track-index="${10 + (k % 3)}" data-volume="${r2(vol * (s.vol ?? 1) * cfg.efeitosSonoros * 2)}"></audio>`;
-  });
-  if (cfg.musica) {
-    const musica = acharArquivo(cfg.musica);
-    if (!musica) falhar(`Não achei a música "${cfg.musica}".`);
-    copyFileSync(musica, join(pasta, "assets", basename(cfg.musica)));
-    audios.push(`<audio id="musica" class="clip" src="assets/${basename(cfg.musica)}" data-start="0" data-duration="${TOTAL}" data-track-index="14" data-volume="${cfg.volumeMusica}" data-fade-out="1.2"></audio>`);
-  }
+const VOLUME_DA_MUSICA = -15.3; // o das trilhas do pacote: "volumeMusica" passa a significar o mesmo em qualquer música
+/** Música no volume de referência e na duração do vídeo. Devolve o nome do arquivo em assets/. */
+function prepararMusica(pedida, pasta, TOTAL) {
+  const de = acharArquivo(pedida) ?? falhar(`Não achei a música "${pedida}".`), m = medirVideo(de), ajuste = r2(VOLUME_DA_MUSICA - medirSom(de).lufs), curta = m.duracao < TOTAL - 0.05;
+  if (!m.som) falhar(`O arquivo "${pedida}" não tem som.`);
+  if (Math.abs(ajuste) < 0.5 && !curta) { copyFileSync(de, join(pasta, "assets", basename(de))); return basename(de); }
+  const nome = `musica-${createHash("md5").update(de + statSync(de).mtimeMs + TOTAL).digest("hex").slice(0, 8)}.m4a`, alvo = join(pasta, "assets", nome);
+  if (curta) console.warn(`[EditAI] Aviso: a música tem ${segundos(m.duracao)} e o vídeo, ${segundos(TOTAL)}. Ela recomeça do início; se a emenda incomodar, escolha uma mais longa.`);
+  if (!existsSync(alvo)) rodar("ffmpeg", ["-v", "error", "-y", ...(curta ? ["-stream_loop", "-1"] : []), "-i", de, "-vn", "-t", String(TOTAL), "-af", `aresample=48000,volume=${ajuste}dB,alimiter=limit=0.89:level=false`, "-ac", "2", "-c:a", "aac", "-b:a", "192k", alvo]);
+  return nome;
+}
 
+export function montarSons(sons, cfg, pasta, TOTAL, { crescente = null } = {}) {
+  // ---------- efeitos sonoros: no máximo um a cada 0,8 s ----------
+  const usados = [], pixel = cfg.visual === "pixel";
+  if (cfg.efeitosSonoros > 0) {
+    // o som crescente termina na palavra pedida, no fim do gancho
+    if (crescente) { const d = Math.min(2.4, crescente); usados.push({ t: crescente - d, tipo: "crescente", d, pula: 2.4 - d }); }
+    for (const s of sons.filter((x) => !cfg.soPrincipais || PESO[x.tipo] > 1).sort((a, b) => PESO[b.tipo] - PESO[a.tipo] || a.t - b.t)) if (usados.every((u) => u.tipo === "crescente" || Math.abs(u.t - s.t) >= 0.8)) usados.push(s);
+  }
+  usados.sort((a, b) => a.t - b.t);
+  const voz = join(pasta, "assets", "video.mp4"), picoDaVoz = usados.length && existsSync(voz) ? Math.max(-12, medirSom(voz).pico) : -1.5, vezes = {};
+  const audios = usados.map((s, k) => {
+    const e = prepararEfeito(s.tipo, (vezes[s.tipo] = (vezes[s.tipo] ?? -1) + 1), pixel, pasta);
+    if (!e) return "";
+    return `<audio id="som${k}" class="clip" src="assets/sfx/${e.nome}" data-start="${s3(Math.max(0, s.t))}" data-duration="${s3(Math.min(s.d ?? e.dur, TOTAL - s.t))}"${s.pula ? ` data-media-start="${s3(s.pula)}"` : ""} data-track-index="${s.tipo === "crescente" ? 13 : 10 + (k % 3)}" data-volume="${volumeDo(s.tipo, picoDaVoz, (s.vol ?? 1) * cfg.efeitosSonoros * 2)}"></audio>`;
+  });
+  if (cfg.musica) audios.push(`<audio id="musica" class="clip" src="assets/${prepararMusica(cfg.musica, pasta, TOTAL)}" data-start="0" data-duration="${TOTAL}" data-track-index="14" data-volume="${cfg.volumeMusica}" data-fade-out="1.2"></audio>`);
   return audios;
 }

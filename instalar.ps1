@@ -41,6 +41,36 @@ if (-not (Test-Path (Join-Path $HOME ".claude\$motor")) -and -not (Test-Path (Jo
   if ($deu -ne 0) { Get-Content $registro | Where-Object { $_ -notmatch 'npm warn' } | Select-Object -Last 15 }
   if ($deu -ne 0) { Write-Host "`nO HyperFrames nao instalou. Confira a internet e rode de novo."; exit 1 }
 }
+
+# Legenda no tempo exato: baixa o whisper.cpp do repositorio oficial, sempre a mesma versao, e so usa se a soma conferir.
+$ouvido = Join-Path $HOME '.editai\whisper'
+if (-not (Tem whisper-cli) -and -not (Test-Path (Join-Path $ouvido 'whisper-cli.exe'))) {
+  Write-Host "`nInstalando o whisper (legenda no tempo exato)..."
+  $arm = $env:PROCESSOR_ARCHITECTURE -eq 'ARM64'
+  $pacote = if ($arm) { 'whisper-bin-win-cpu-arm64.zip' } else { 'whisper-bin-x64.zip' }
+  $soma = if ($arm) { '4e522946827dcbc517d3cd7ee8d6cfe760e8143076924ac8513622694aa3ccfd' } else { 'ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b' }
+  $zip = Join-Path ([IO.Path]::GetTempPath()) "editai-$pacote"
+  $solto = Join-Path ([IO.Path]::GetTempPath()) "editai-whisper-$PID"
+  try {
+    $ErrorActionPreference = 'Stop'
+    $ProgressPreference = 'SilentlyContinue'
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/$pacote" -OutFile $zip
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $zip).Hash -ne $soma) { throw 'O arquivo baixado nao confere com o original.' }
+    Expand-Archive -LiteralPath $zip -DestinationPath $solto -Force
+    $exe = Get-ChildItem -Path $solto -Recurse -Filter 'whisper-cli.exe' | Select-Object -First 1
+    if (-not $exe) { throw 'O pacote veio sem o whisper-cli.' }
+    New-Item -ItemType Directory -Force -Path $ouvido | Out-Null
+    Copy-Item -Path (Join-Path $exe.DirectoryName '*') -Destination $ouvido -Recurse -Force
+    # Fora do modo Stop: a ajuda sai pelo canal de erro, e o PowerShell 5 confundiria isso com falha.
+    $ErrorActionPreference = 'Continue'
+    cmd /c """$(Join-Path $ouvido 'whisper-cli.exe')"" --help > nul 2>&1"
+    $abriu = $LASTEXITCODE -eq 0
+    $ErrorActionPreference = 'Stop'
+    if (-not $abriu) { Remove-Item -LiteralPath $ouvido -Recurse -Force -ErrorAction SilentlyContinue; throw 'O whisper nao abriu. Instale o "Visual C++ Redistributable" da Microsoft e rode de novo.' }
+  } catch { Write-Host "O whisper nao instalou: $($_.Exception.Message) A edicao funciona, mas a legenda pode ficar um pouco fora do tempo." }
+  finally { $ErrorActionPreference = 'Continue'; Remove-Item -LiteralPath $zip, $solto -Recurse -Force -ErrorAction SilentlyContinue }
+}
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 Write-Host "`nColocando os comandos do EditAI no Claude Code e no Codex..."
 & node core/comandos.mjs

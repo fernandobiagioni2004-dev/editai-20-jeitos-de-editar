@@ -1,0 +1,58 @@
+# Só existe no ramo teste-windows: instala e usa o EditAI em um Windows limpo, como um aluno.
+name: Teste no Windows
+on:
+  push:
+    branches: [teste-windows]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalador (PowerShell do Windows)
+        id: instalar
+        continue-on-error: true
+        shell: powershell
+        run: |
+          $PSVersionTable.PSVersion.ToString()
+          powershell -ExecutionPolicy Bypass -File .\instalar.ps1
+          exit $LASTEXITCODE
+      - name: Caminho novo para os passos seguintes
+        shell: powershell
+        run: |
+          "$([Environment]::GetEnvironmentVariable('Path','User'));$([Environment]::GetEnvironmentVariable('Path','Machine'))".Split(';') | Where-Object { $_ } | Add-Content $env:GITHUB_PATH
+      - name: Instalador de novo (nao pode repetir nem falhar)
+        id: denovo
+        continue-on-error: true
+        shell: powershell
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\instalar.ps1
+          exit $LASTEXITCODE
+      - name: Editar um video do comeco ao fim
+        id: editar
+        continue-on-error: true
+        shell: powershell
+        run: |
+          node testes/windows.mjs
+          exit $LASTEXITCODE
+      - name: Testes automaticos
+        id: testes
+        continue-on-error: true
+        shell: powershell
+        run: |
+          node --test "testes/*.test.mjs"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultado
+          path: resultado
+          retention-days: 7
+      - name: Resultado
+        if: always()
+        shell: bash
+        run: |
+          echo "instalar=${{ steps.instalar.outcome }} denovo=${{ steps.denovo.outcome }} editar=${{ steps.editar.outcome }} testes=${{ steps.testes.outcome }}"
+          [ "${{ steps.instalar.outcome }}${{ steps.denovo.outcome }}${{ steps.editar.outcome }}${{ steps.testes.outcome }}" = successsuccesssuccesssuccess ]

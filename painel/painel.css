@@ -69,7 +69,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,29vw,390px);ga
 .fotos{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.fotos button{position:relative;width:86px;height:86px;border-radius:12px;overflow:hidden;opacity:.5}.fotos img{width:100%;height:100%;object-fit:cover;display:block}.fotos [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--tinta),0 0 0 5px var(--cor)}
 
 .op{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.op>button,.peq{min-height:46px;padding:9px 17px;border-radius:12px;background:var(--sup2);overflow-wrap:anywhere;max-width:100%}.op>button:hover,.peq:hover{background:#302d2a}
+.op>button,.peq{min-height:46px;padding:9px 17px;border-radius:12px;background:var(--sup2);overflow-wrap:anywhere;max-width:100%}.op>button:not([aria-pressed=true]):hover,.peq:not([aria-pressed=true]):hover{background:#302d2a}
 .op>button small{color:var(--txt2);font-size:14px;margin-left:5px}
 .op>[aria-pressed=true],.peq[aria-pressed=true]{background:var(--papel);color:var(--tinta);font-weight:600}.op>[aria-pressed=true] small{color:#5a534c;font-weight:400}
 .cor{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.cor input[type=color]{width:64px;height:50px;padding:0;border:0;border-radius:12px;background:none;cursor:pointer}.cor input[type=text]{width:130px;font:500 16px M,monospace}
@@ -103,3 +103,5 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 @media(max-width:560px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.um{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:900px){.fone.mini{position:fixed;right:14px;bottom:14px;width:118px;margin:0;z-index:8;border-radius:18px;padding:4px}.fone.mini.dt{width:210px}.fone.mini video{border-radius:13px}.fone.mini .lente{inset:4px;border-radius:13px}}
+
+.gosto{list-style:none;margin:0;padding:0;max-width:66ch}.gosto li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--linha)}.gosto li:last-child{border-bottom:1px solid var(--linha)}

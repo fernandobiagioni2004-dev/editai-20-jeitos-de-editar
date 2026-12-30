@@ -58,7 +58,7 @@ export function marcador({ c, id, t, alt, esc }) {
 .mk1 .on{inset:-2px;border-radius:calc(18px*var(--r));background:var(--cor);color:var(--sobre);padding:0 26px}.mk1 .on span:first-child{display:flex;width:${h - 30}px;justify-content:center}`,
     html: rotulo(id, esc(c.titulo)) + `<div class="mk">${c.itens.map((x, i) => `<div class="mk1" id="${id}-i${i}"><div id="${id}-a${i}"><u></u><span>${esc(x.texto)}</span></div><div class="on" id="${id}-k${i}"><span>${icone("check", h - 34, 3)}</span><span>${esc(x.texto)}</span></div></div>`).join("")}</div>`,
     js: abre(id, c) + c.itens.map((x, i) => surge(`#${id}-i${i}`, n2(0.08 + i * 0.07)) + `tl.fromTo("#${id}-k${i}",{opacity:0,scale:.94},{opacity:1,scale:1,duration:.3,ease:"back.out(2)"},${t(x.em)});tl.set("#${id}-a${i}",{opacity:0},${n2(t(x.em) + 0.3)});`).join(""),
-    sons: c.itens.map((x) => ({ t: t(x.em), tipo: "clique" })),
+    sons: c.itens.map((x) => ({ t: t(x.em), tipo: "confirmacao" })),
   };
 }
 
