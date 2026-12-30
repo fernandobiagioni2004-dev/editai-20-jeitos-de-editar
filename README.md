@@ -18,7 +18,9 @@ O instalador cuida do resto: Node.js, FFmpeg e HyperFrames.
 Abra o Claude Code ou o Codex na pasta Documentos e cole:
 
 ```text
-Baixe o EditAI de https://github.com/fernandobiagioni2004-dev/editai-20-jeitos-de-editar para uma pasta chamada EditAI, rode o instalador do meu sistema e me avise quando estiver tudo pronto.
+Baixe o EditAI para uma pasta chamada EditAI:
+https://github.com/fernandobiagioni2004-dev/editai-20-jeitos-de-editar
+Depois rode o instalador do meu sistema e me avise quando estiver tudo pronto.
 ```
 
 Depois, abra a pasta **EditAI** no Claude Code ou no Codex.

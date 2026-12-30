@@ -4,7 +4,9 @@ Set-Location -LiteralPath $PSScriptRoot
 function Tem($p) { [bool](Get-Command $p -ErrorAction SilentlyContinue) }
 function Atualiza-Caminho {
   $novos = "$([Environment]::GetEnvironmentVariable('Path','Machine'));$([Environment]::GetEnvironmentVariable('Path','User'))"
-  $env:Path = "$env:Path;$novos"
+  # Sem repetir pastas: com o Path longo demais, o terminal do Windows para de funcionar.
+  $vistas = @{}
+  $env:Path = ("$env:Path;$novos".Split(';') | Where-Object { $_ -and -not $vistas.ContainsKey($_.TrimEnd('\').ToLower()) } | ForEach-Object { $vistas[$_.TrimEnd('\').ToLower()] = 1; $_ }) -join ';'
 }
 function Node-Ok {
   if (-not (Tem node)) { return $false }
@@ -36,7 +38,7 @@ if ($LASTEXITCODE -ne 0) {
   cmd /c "npx.cmd -y hyperframes skills < nul > ""$registro"" 2>&1"
   $deu = $LASTEXITCODE
   Pop-Location
-  if ($deu -ne 0) { Get-Content $registro -Tail 15 }
+  if ($deu -ne 0) { Get-Content $registro | Where-Object { $_ -notmatch 'npm warn' } | Select-Object -Last 15 }
   if ($deu -ne 0) { Write-Host "`nO HyperFrames nao instalou. Confira a internet e rode de novo."; exit 1 }
 }
 Write-Host "`nBaixando o navegador que grava o video (so na primeira vez)..."
