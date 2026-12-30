@@ -58,7 +58,7 @@ No Windows (PowerShell):
 powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 ```
 
-Ele instala só o que faltar, coloca os comandos no Claude Code e no Codex e, no fim, mostra uma lista com **ok** em cada item. Para conferir de novo, rode `node core/conferir.mjs` na pasta EditAI. No Windows, o item da legenda aparece como **aviso**: ela funciona, mas pode ficar um pouco fora do tempo da fala.
+Ele instala só o que faltar, coloca os comandos no Claude Code e no Codex e, no fim, mostra uma lista com **ok** em cada item. Para conferir de novo, rode `node core/conferir.mjs` na pasta EditAI. Se o item da legenda aparecer como **aviso**, a edição funciona, mas a legenda pode ficar um pouco fora do tempo da fala: rode o instalador de novo.
 
 Não mude a pasta EditAI de lugar depois de instalar. Se mudar, rode o instalador de novo.
 
@@ -111,9 +111,21 @@ Abra o `CATALOGO.html` com dois cliques para ver um vídeo de cada.
 
 Todo formato funciona em qualquer estilo: Claro, EditAI, Grafite, Impacto e Pixelado. No painel você troca cor, fundo, letra, legenda e movimento, e vê o resultado na hora. Em **Minha marca**, você cria e guarda a sua. Para tirar o estilo do seu site ou logo, digite `/meu-estilo`.
 
+## O que ele faz sozinho
+
+- Tira as pausas e aponta as frases repetidas, sem comer o fim das palavras.
+- Acha o seu rosto, centraliza e acompanha se você andar.
+- Encaixa o áudio do microfone de lapela no vídeo.
+- Guarda 4K e 60 quadros por segundo, se a gravação tiver.
+- Acerta o volume, confere o vídeo pronto e entrega também a legenda em arquivo.
+- Edita vários vídeos em fila e continua de onde parou.
+- Lembra do que você gosta. Diga "faça sempre assim"; para esquecer, use a lista no painel.
+
+Ele não corrige o olhar de quem lê um texto fora da câmera: avisa o trecho, para cobrir com imagem.
+
 ## Atualizar
 
-Cole o mesmo pedido de instalação. Ele baixa a versão nova e atualiza os comandos. Os seus vídeos e as suas marcas ficam fora da pasta EditAI e não são tocados.
+Cole o mesmo pedido de instalação. Ele baixa a versão nova e atualiza os comandos. Os seus vídeos, as suas marcas e as suas preferências ficam fora da pasta EditAI e não são tocados.
 
 Baixou o ZIP? Troque a pasta EditAI pela nova, no mesmo lugar, e rode o instalador.
 
@@ -136,4 +148,4 @@ A edição acontece no seu computador. O texto da sua fala e alguns quadros do v
 
 ## Licenças
 
-As fontes são livres (SIL Open Font License), com os textos em `assets/fonts/` e `painel/letras/`. As músicas, os personagens e os desenhos são originais do EditAI. O [HyperFrames](https://hyperframes.heygen.com) e os efeitos sonoros são instalados à parte, com as licenças deles. O pacote faz parte do curso [EditAI](https://editai.shoks-solutions.com.br/).
+O detector de rosto é o YuNet, do OpenCV (licença MIT, em `assets/rosto/`). As fontes são livres (SIL Open Font License), com os textos em `assets/fonts/` e `painel/letras/`. As músicas, os personagens e os desenhos são originais do EditAI. O [HyperFrames](https://hyperframes.heygen.com) e os efeitos sonoros são instalados à parte, com as licenças deles. O pacote faz parte do curso [EditAI](https://editai.shoks-solutions.com.br/).

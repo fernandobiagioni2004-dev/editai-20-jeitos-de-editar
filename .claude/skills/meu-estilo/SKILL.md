@@ -10,6 +10,7 @@ Fale em português simples. Não mostre JSON nem peça códigos de cor: descubra
 Se ela já sabe a cor, o fundo e a letra, é mais rápido no painel: `/editai`, estilo "Minha marca". Esta skill serve para tirar o estilo de um site, logo ou print, e para ajustes finos.
 
 1. **Referência.** Peça uma destas coisas: site, logo, print do Instagram ou só uma descrição ("escuro, elegante, dourado"). Olhe de verdade a imagem ou o site. Copie o clima, nunca o logo ou a arte de outra pessoa.
+   Mandou um vídeo que ela admira: `node core/referencia.mjs <vídeo>` devolve as cores, o ritmo dos cortes e uma folha de quadros. Olhe a folha para saber da letra, da legenda e do fundo, e diga o que você viu antes de criar. Tire o jeito, não a identidade: nada do vídeo entra no estilo, e o nome não cita o dono.
 2. **Três perguntas**, uma mensagem só. Pergunte apenas o que ela ainda não disse; se o pedido já responde tudo (como o do montador do guia), não pergunte nada:
    - Movimento de cinema, calmo e com câmera viva (`fluida` + `painel` + `"cinema": true`, o recomendado), animado (`pop` + `painel`) ou direto (`seca` ou `pop` + `corte`)? `"cinema": true` serve para os três; `false` deixa a câmera parada.
    - Legenda discreta ou grande?

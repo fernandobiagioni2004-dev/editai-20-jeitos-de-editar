@@ -12,7 +12,7 @@ Cada formato tem um modelo que refaz, elemento por elemento, o vídeo de exemplo
 3. Troque `dados` pelo que a pessoa disse. Nunca deixe os textos ou números do exemplo.
 4. Apague `duracao` e `mudo`. Em `momentos`, use o número da palavra falada. `"3.4s"` (segundos) também vale.
 5. Em `legendas`, cada bloco é `{ "texto": "Ela corta *as pausas*", "palavra": 12 }`. `palavra` é o número da primeira; sem ela, continua de onde parou. `[x]` vira a caixa colorida e `*x*` a palavra colorida. Uma palavra escrita para cada palavra falada.
-6. Ponha `"pessoa": "gravacao"` e `"rosto": { "topo", "queixo", "centro" }`, em pixels do vídeo cortado. O recorte da pessoa é feito na primeira vez e demora.
+6. Ponha `"pessoa": "gravacao"`. O rosto já foi medido no corte; só escreva `"rosto": { "topo", "queixo", "centro" }`, em pixels do vídeo cortado, se ficar torto. O recorte da pessoa é feito na primeira vez e demora.
 7. `node core/modelo.mjs <nome>`, depois a conferência e a prévia de sempre.
 
 Fala com mais de uns 20 s: escolha uma parte com `--remover` no corte, em vez de esticar o modelo. Com gravação, a legenda ganha uma sombra atrás, para dar leitura mesmo com roupa clara.

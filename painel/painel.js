@@ -15,7 +15,7 @@ const ler = async () => (await fetch("/api/dados")).json();
 
 let D = await ler();
 const E = { quantos: "um", video: null, marcados: [], porVideo: {}, segundo: null, carrossel: null, narracao: null, caminho: D.fixo ? "formato" : null, formato: D.fixo, nivel: null, estilo: null,
-  musica: "", querMusica: false, efeitos: "estilo", cor: "", fundo: "", fonte: "", nomeMarca: "", mandar: false, guardar: false, legenda: { tipo: "estilo", tamanho: "estilo" }, movimento: "estilo", cortes: { quantos: 5, duracao: "30 a 60 s" }, exportacao: { lado: 1080, fps: 30 }, fatos: false, imagens: [], arroba: D.ultima?.arroba || "", observacoes: "" };
+  musica: "", querMusica: false, efeitos: "estilo", cor: "", fundo: "", fonte: "", nomeMarca: "", mandar: false, guardar: false, legenda: { tipo: "estilo", tamanho: "estilo" }, movimento: "estilo", cortes: { quantos: 5, duracao: "30 a 60 s" }, exportacao: { lado: 1080, fps: 30 }, fatos: false, imagens: [], clipes: [], voz: "", lote: { aprovacao: "cada", juntos: 1 }, arroba: D.ultima?.arroba || "", observacoes: "" };
 let grupo = -1, todos = false, enviando = 0;
 if (D.videos.length === 1) E.video = D.videos[0].arq;
 
@@ -192,8 +192,10 @@ const mexeu = () => !!(E.cor || E.fundo || E.fonte || E.legenda.tipo !== "estilo
 function pDetalhes() {
   if (!emUso() || !E.estilo) return null;
   const suas = [...D.musicas, ...D.sons], mus = E.musica || (E.querMusica ? "minha" : "");
+  const vozes = suas.filter((s) => s.arq !== E.musica);
   return passo("detalhes", "Som e detalhes", "Já vem pronto. Mude só o que quiser.", !(E.querMusica && !E.musica),
-    el("h3", {}, "Música"), opcoes("mus", [["", "Sem música"], ...D.trilhas.map((t) => [t.arq, t.nome]), ...suas.map((m) => [m.arq, m.nome]), ["minha", "Outra música minha"]], mus, (v) => { E.querMusica = v !== ""; E.musica = v === "minha" ? "" : v; if (E.musica) ouvir(true); }),
+    !lote() && !F()?.pasta.match(/^(09|10)/) && [el("h3", {}, "A sua voz"), opcoes("voz", [["", "A do próprio vídeo"], ...vozes.map((s) => [s.arq, s.nome, "gravada à parte"])], E.voz, (v) => { E.voz = v; }), el("div", { style: "margin-top:12px" }, solta("musica", "Gravei com um microfone separado", "Arraste o áudio dele. Ele é encaixado no vídeo sozinho e troca o som da câmera.", "audio/*,.mp3,.wav,.m4a,.aac,.flac", false, (a) => { E.voz = a; }))],
+    el("h3", {}, "Música"), opcoes("mus", [["", "Sem música"], ...D.trilhas.map((t) => [t.arq, t.nome]), ...suas.filter((m) => m.arq !== E.voz).map((m) => [m.arq, m.nome]), ["minha", "Outra música minha"]], mus, (v) => { E.querMusica = v !== ""; E.musica = v === "minha" ? "" : v; if (E.musica) ouvir(true); }),
     E.querMusica && !E.musica && solta("musica", "Coloque a sua música aqui", "Arraste ou clique para escolher. Use só música que você tem direito de usar.", "audio/*,.mp3,.wav,.m4a,.aac,.flac", false, (a) => { E.musica = a; ouvir(true); }),
     el("h3", {}, "Efeitos sonoros"), opcoes("efe", [["estilo", "Do jeito do estilo"], ["principais", "Só os principais"], ["baixos", "Mais baixos"], ["sem", "Sem efeitos"]], E.efeitos, (v) => { E.efeitos = v; if (v !== "sem") ouvir(true); }),
     el("h3", {}, "Seu @ ", el("small", {}, "aparece no fim; pode deixar em branco")), el("input", { type: "text", k: "arroba", value: E.arroba, placeholder: "@seuperfil", autocomplete: "off", spellcheck: false, aria: { label: "Seu @" }, oninput: (e) => { E.arroba = e.target.value; } }),
@@ -204,7 +206,9 @@ function pCada() {
   if (!lote() || !E.estilo || !emUso()) return null;
   return passo("cada", "Ajustes de cada vídeo", "Se quiser. Quem não mudar nada segue a escolha comum.", true, E.marcados.map((a) => {
     const x = (E.porVideo[a] ??= {}), d = !!V(a)?.deitado, sel = (campo, comum, lista) => el("select", { k: campo + a, aria: { label: `${campo} de ${nomeDe(a)}` }, onchange: (e) => { x[campo] = e.target.value; desenhar(); } }, [["", comum], ...lista].map(([v, t]) => el("option", { value: v, selected: (x[campo] || "") === v }, t)));
+    const sons = [...D.sons, ...D.musicas].filter((s) => s.arq !== E.musica);
     return el("div", { className: "um" }, el("b", {}, nomeDe(a), " ", el("span", { className: "mono" }, d ? "deitado" : "em pé")), sel("formato", `Formato comum${E.caminho === "formato" ? ` (${F().nome})` : ""}`, D.formatos.filter((f) => serve(f, d)).map((f) => [f.pasta, f.nome])), sel("estilo", `Estilo comum (${ESTILO(E.estilo).nome})`, D.estilos.map((s) => [s.id, s.nome])),
+      sons.length > 0 && el("select", { k: "voz" + a, aria: { label: `Voz de ${nomeDe(a)}` }, onchange: (e) => { x.voz = e.target.value; desenhar(); } }, [["", "Voz: a do próprio vídeo"], ...sons.map((s) => [s.arq, `Voz: ${s.nome}`])].map(([v, t]) => el("option", { value: v, selected: (x.voz || "") === v }, t))),
       el("textarea", { k: "obs" + a, value: x.observacoes || "", placeholder: "Algo só deste vídeo?", aria: { label: "Observações de " + nomeDe(a) }, oninput: (e) => { x.observacoes = e.target.value; } }));
   }));
 }
@@ -221,20 +225,36 @@ function resumo() {
   if (!E.mandar && (E.cor || E.fundo || E.fonte)) r.push(["Aparência", [E.cor && `cor ${E.cor}`, E.fundo && `fundo ${E.fundo}`, E.fonte && `letra ${E.fonte.replace(/\.\w+$/, "")}`].filter(Boolean).join(", ")]);
   if (E.legenda.tipo !== "estilo" || E.legenda.tamanho !== "estilo") r.push(["Legenda", ({ ...Object.fromEntries(legendas), estilo: "Do estilo" })[E.legenda.tipo] + (E.legenda.tipo === "sem" ? "" : un(E.legenda.tamanho, { estilo: "", pequena: ", discreta", grande: ", grande" }))]);
   if (E.movimento !== "estilo") r.push(["Movimento", movimentos.find(([v]) => v === E.movimento)[1]]);
+  if (!lote() && E.voz) r.push(["Voz", nomeDe(E.voz) + ", no lugar do som da câmera"]);
   r.push(["Música", nomeMusica()], ["Efeitos sonoros", un(E.efeitos, { estilo: "Do jeito do estilo", principais: "Só os principais", baixos: "Mais baixos", sem: "Sem efeitos" })]);
   return r;
 }
 function pConferir() {
   const f = falta(); if (f || !emUso()) return null;
-  const { lado, fps } = E.exportacao, fpsAviso = fps !== 30 ? ` As animações saem a ${fps} quadros; a gravação continua com o movimento dela.` : "";
-  return passo("conferir", "Conferir e começar", lote() ? "Um vídeo por vez. Cada um só é exportado depois que você assistir e aprovar." : "O vídeo só é exportado depois que você assistir e aprovar.", true,
+  const { lado, fps } = E.exportacao, tudo = lote() && E.lote.aprovacao === "tudo";
+  return passo("conferir", "Conferir e começar", tudo ? "Os vídeos são exportados assim que passam na conferência automática." : lote() ? "Cada vídeo só é exportado depois que você assistir e aprovar." : "O vídeo só é exportado depois que você assistir e aprovar.", true,
     el("table", {}, resumo().map(([a, b]) => el("tr", {}, el("th", { scope: "row" }, a), el("td", {}, b)))),
+    D.loteAberto > 0 && nota(`Há um lote anterior com ${D.loteAberto === 1 ? "1 vídeo" : D.loteAberto + " vídeos"} sem terminar. Ele continua guardado: na conversa, você escolhe se retoma antes deste.`),
+    lote() && [el("h3", {}, "Aprovação"), opcoes("aprova", [["cada", "Aprovar um por um"], ["tudo", "Exportar tudo direto", "sem esperar por mim"]], E.lote.aprovacao, (v) => { E.lote.aprovacao = v; }), el("h3", {}, "Ritmo"), opcoes("juntos", [[1, "Um por vez", "mais seguro"], [2, "Dois ao mesmo tempo"], [3, "Três ao mesmo tempo", "computador forte"]], E.lote.juntos, (v) => { E.lote.juntos = v; })],
     el("h3", {}, "Qualidade do arquivo final"), opcoes("lado", [[2160, "4K"], [1080, "Full HD"], [720, "HD", "mais leve"]], lado, (v) => { E.exportacao.lado = v; }), el("div", { style: "margin-top:9px" }, opcoes("fps", [[60, "60 fps", "mais fluido"], [30, "30 fps"], [24, "24 fps", "cinema"]], fps, (v) => { E.exportacao.fps = v; })),
-    (lado === 2160 || fpsAviso) && el("p", { className: "dica" }, lado === 2160 ? "Em 4K, os gráficos ficam mais nítidos, mas a gravação só melhora se também for 4K. A exportação demora mais." : "", fpsAviso),
+    el("p", { className: "dica" }, qualidade(lado, fps)),
     el("h3", {}, "Imagens para usar no vídeo ", el("small", {}, "se tiver")), D.imagens.length > 0 && el("div", { className: "fotos", style: "margin:0 0 12px" }, D.imagens.map((i) => el("button", { type: "button", k: "img:" + i.arq, title: i.nome, aria: { pressed: E.imagens.includes(i.arq), label: i.nome }, onclick: muda(() => { E.imagens = E.imagens.includes(i.arq) ? E.imagens.filter((x) => x !== i.arq) : [...E.imagens, i.arq]; }) }, el("img", { src: url(i.arq), alt: "" })))),
     solta("imagem", "Prints, fotos do produto, logo", "Arraste ou clique para escolher. Elas entram nas cenas que mostram imagem.", "image/png,image/jpeg,image/webp", true, (a) => { E.imagens.push(a); }),
+    el("h3", {}, "Clipes para cobrir a fala ", el("small", {}, "se tiver")), D.clipes.length > 0 && el("div", { style: "margin:0 0 12px" }, el("div", { className: "op", role: "group" }, D.clipes.map((c) => el("button", { type: "button", k: "clipe:" + c.arq, aria: { pressed: E.clipes.includes(c.arq) }, onclick: muda(() => { E.clipes = E.clipes.includes(c.arq) ? E.clipes.filter((x) => x !== c.arq) : [...E.clipes, c.arq]; }) }, c.nome)))),
+    solta("clipe", "Cenas do produto, do lugar, da tela", "Arraste ou clique para escolher. Entram sem som, enquanto você continua falando.", "video/*,.mkv", true, (a) => { E.clipes.push(a); }),
+    D.gosto.length > 0 && [el("h3", {}, "O que eu já sei que você gosta"), el("ul", { className: "gosto" }, D.gosto.map((g, i) => el("li", {}, g, el("button", { type: "button", className: "link", k: "gosto:" + i, aria: { label: "Esquecer: " + g }, onclick: async () => { await fetch("/api/gosto?n=" + i, { method: "POST" }).catch(() => {}); D = { ...(await ler()), ultima: D.ultima }; desenhar(); } }, "Esquecer"))))],
     el("h3", {}, "Algo mais? ", el("small", {}, "um pedido, um cuidado, um nome difícil")), el("textarea", { k: "obs", value: E.observacoes, placeholder: "Ex.: destaque o preço quando eu falar dele; não use o nome da minha cliente na legenda.", aria: { label: "Observações para a edição" }, oninput: (e) => { E.observacoes = e.target.value; } }),
     el("p", { className: "dica", style: "margin-top:20px" }, "Quer decidir tudo escrevendo? ", el("button", { type: "button", className: "link", k: "conversa", onclick: conversa }, "Voltar para a conversa")));
+}
+
+/** Só promete o que sai: diz o que a gravação tem perto do que foi pedido. */
+function qualidade(lado, fps) {
+  const l = escolhidos().map((a) => { const v = V(a), f = F(lote() && E.porVideo[a]?.formato) || emUso(); return v?.lado && { ...v, lado: v.deitado && !f.deitado ? Math.round(v.lado * 9 / 16) : v.lado, vira: v.deitado && !f.deitado }; }).filter(Boolean), menor = Math.min(...l.map((v) => v.lado)), lento = Math.min(...l.map((v) => v.fps || 30)), nome = { 2160: "4K", 1080: "Full HD", 720: "HD" }[lado], r = [];
+  if (!l.length) return "";
+  r.push(menor >= lado - 8 ? `A gravação tem qualidade para ${nome}: a imagem e os gráficos saem em ${nome}.` : `${l.find((v) => v.lado === menor).vira ? `${l.length > 1 ? "Há gravação deitada" : "A gravação é deitada"} e o vídeo sai em pé: sobra só um recorte dela, com ${menor} pontos no lado menor.` : `A gravação ${l.length > 1 ? "de menor qualidade " : ""}tem ${menor} pontos no lado menor.`} Os gráficos e a legenda saem em ${nome}; a sua imagem é ampliada e não ganha detalhe.`);
+  if (fps > lento + 2) r.push(`Ela tem ${Math.round(lento)} quadros por segundo: as animações saem a ${fps}, e o seu movimento continua o da gravação.`);
+  if (lado === 2160) r.push("A exportação em 4K demora mais.");
+  return r.join(" ");
 }
 
 // ---------- monitor ----------
@@ -260,7 +280,7 @@ function ajustar() { const l = tela.clientWidth; vivo.style.transform = `scale($
 new ResizeObserver(ajustar).observe($("#tela"));
 // Janela estreita: o exemplo saiu da tela, então acompanha a pessoa no canto.
 const estreita = matchMedia("(max-width:900px)"), lado = $(".monitor");
-function acompanhar(fora) { const mini = fora && estreita.matches; if (mini && !lado.style.minHeight) lado.style.minHeight = lado.offsetHeight + "px"; $("#fone").classList.toggle("mini", mini); if (!mini) lado.style.minHeight = ""; }
+function acompanhar(fora) { const mini = fora && estreita.matches && !!falta(); if (mini && !lado.style.minHeight) lado.style.minHeight = lado.offsetHeight + "px"; $("#fone").classList.toggle("mini", mini); if (!mini) lado.style.minHeight = ""; }
 new IntersectionObserver(([x]) => acompanhar(!x.isIntersecting && x.boundingClientRect.top < 0)).observe(lado);
 estreita.onchange = () => acompanhar(false);
 const tela = $("#tela"), musica = $("#musica");
@@ -321,6 +341,7 @@ function desenhar() {
   // resolveu um passo: leva a pessoa ao próximo, uma vez só
   const prox = f?.[0] || "conferir";
   if (desenhar.antes && desenhar.antes !== prox && !jaFoi.has(prox) && !enviando) { jaFoi.add(prox); irPara(prox === "conferir" ? "aparencia" : prox); }
+  if (!f) acompanhar(false); // na conferência, a miniatura cobriria as opções
   desenhar.antes = prox;
 }
 const irPara = (id) => requestAnimationFrame(() => $("#p-" + id)?.scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "start" }));
@@ -330,11 +351,11 @@ $("#comecar").onclick = async () => {
   const f = falta(); if (f) { avisar(f[1], true); return irPara(f[0]); }
   $("#comecar").disabled = true;
   const dez = E.formato?.startsWith("10") && E.caminho === "formato", par = emUso().pede.length > 1 && !dez;
-  const videos = lote() ? E.marcados.map((video) => ({ video, ...E.porVideo[video] })) : [{ video: dez ? E.narracao : E.video, ...(par && { segundo: E.segundo }), ...(dez && { carrossel: E.carrossel }) }];
+  const videos = lote() ? E.marcados.map((video) => ({ video, ...E.porVideo[video] })) : [{ video: dez ? E.narracao : E.video, ...(E.voz && !F()?.pasta.match(/^(09|10)/) && { voz: E.voz }), ...(par && { segundo: E.segundo }), ...(dez && { carrossel: E.carrossel }) }];
   try {
     const r = await fetch("/api/pronto", { method: "POST", body: JSON.stringify({ ...E, nivel: E.nivel || "completo", videos }) });
     if (!r.ok) throw Error((await r.json()).erro);
-    fim(["Agora é com a ", el("i", {}, "IA")], "Volte para a conversa. Quando a prévia estiver pronta, ela te chama para assistir. Pode fechar esta aba.");
+    fim(["Agora é com a ", el("i", {}, "IA")], (lote() && E.lote.aprovacao === "tudo" ? "Os vídeos vão para a pasta saida conforme ficarem prontos. A conversa mostra o andamento." : "Volte para a conversa. Quando a prévia estiver pronta, ela te chama para assistir.") + " Pode fechar esta aba.");
   } catch (e) { avisar(e instanceof TypeError ? "O painel foi fechado. Peça para abrir de novo na conversa." : e.message, true); $("#comecar").disabled = false; }
 };
 $(".logo").innerHTML = await (await fetch("/assets/marca-editai.svg")).text();

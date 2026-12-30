@@ -34,4 +34,4 @@ Os estilos daqui vêm com o pacote. **Os da pessoa ficam em `.editai/estilos/`, 
 
 A cor do texto sobre a cor principal é escolhida sozinha. O motor recusa um estilo em que o texto não dá para ler.
 
-**Quem vence:** formato, depois estilo, depois `preferencias` do vídeo.
+**Quem vence:** formato, depois estilo, depois o gosto guardado da pessoa (`core/gosto.mjs`), depois `preferencias` do vídeo.

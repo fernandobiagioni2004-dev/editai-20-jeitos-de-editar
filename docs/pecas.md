@@ -12,11 +12,18 @@ Tudo é citado pelo **número da palavra**, nunca por segundos. Os gráficos do 
 | `dividida` | Gráfico em cima, rosto embaixo |
 | `grafico` | Só o gráfico |
 | `inteira` | A gravação como veio, sem medir o rosto. Para duas câmeras e cortes de vídeo longo |
+| `apoio` | Um clipe enquanto a voz continua. `video` e `modo` (`cheia`, `cima`, `janela`). Veja `docs/clipes.md` |
 | `reacao` | A pessoa em cima e o vídeo comentado embaixo. Precisa de `comentado` no plano (formato 02) |
 
 Em `fundo`, `"lado": "esquerda"` ou `"direita"` deixa a pessoa pequena no canto. Em qualquer cena, `alturaLegenda` muda a altura da legenda, em pixels a partir do alto.
 
 A cena `aberta` precisa de espaço livre acima da cabeça: grave com pelo menos um quarto da tela livre.
+
+Na `dividida`, `"cabecaNaFrente": true` põe a cabeça por cima da borda do painel, com efeito de profundidade. Demora mais, porque recorta a pessoa.
+
+## Capa e som que cresce (na raiz do plano)
+- `"capa": { "texto": "Pare de pagar por isso", "forte": "Pare", "posicao": "baixo" }`: o primeiro quadro vira a capa do vídeo e sai também em imagem. Até 7 palavras. `posicao`: `baixo` ou `alto`, longe do rosto.
+- `"crescente": 42`: um som sobe até a palavra 42. Uma vez por vídeo, na virada mais forte.
 
 ## Peça fixa (`fixos`, na raiz do plano)
 Fica na tela da palavra `de` até a palavra `ate`, passando por várias cenas. Ela aparece nas cenas `aberta` e some sozinha atrás do painel nas outras. Não pode passar por cena `rosto`.
@@ -59,6 +66,21 @@ Não misture com palavra atrás da cabeça nem com gráfico na mesma cena.
 
 Na `cortina`, `"emPe": true` serve para fotos verticais, como quadros de um vídeo.
 
+## Cenas que mostram a coisa
+
+Funcionam em `dividida` e `grafico`, em qualquer estilo, em pé e deitado. Com números ou textos inventados para ilustrar, ponha `"exemplo": true`: aparece a etiqueta.
+
+| `tipo` | Quando | Campos |
+|---|---|---|
+| `busca` | "As pessoas procuram...", "eu pesquisei" | `titulo?`, `texto`, `em`, `ate` (palavra em que termina de digitar), `resultados` (até 2): `texto`, `detalhe?`, `em?` |
+| `menus` | "Vai em configurações, conectores..." | `titulo?`, `itens` (até 5): `texto`, `icone?`, `em` (o clique) |
+| `postagem` | Um post, um comentário, uma curtida | `arroba`, `texto`, `em`, `curte?`, `foto?`, `perfil?`, `curtidas?` |
+| `planilha` | Gastos, preços, comparações com números | `titulo?`, `colunas` (até 4), `linhas` (até 5): `celulas`, `em`; `destaque?`: `linha`, `coluna` (contam do 0), `em` |
+| `barras` | "O dobro", "caiu de 6 para 1" | `titulo?`, `itens` (2 a 4): `texto`, `valor`, `em`; `prefixo?`, `sufixo?`, `forte?` |
+| `agenda` | Datas, prazo, frequência | `titulo?`, `comeca` (dia da semana do dia 1; 0 é domingo), `dias`, `itens`: `dia`, `em`. Em pé, só em `grafico` |
+| `avisos` | Mensagens e lembretes chegando | `titulo?`, `itens` (até 4): `nome`, `texto?`, `icone?`, `em` |
+| `documento` | Contrato, lei, e-mail, trecho lido | `titulo?`, `trechos`: `texto`, `em?` (marca-texto); `fonte` |
+
 ## Peças do estilo Pixelado
 
 Só para estilos com `"visual": "pixel"`. Quando usar cada uma: `docs/pixelado.md`. `sprite` é o nome de um desenho: robo, bicho, moeda, bau, brilho, pasta, monitor, imagem, camera, tomada, aviao, coracao, estrela, trofeu, lampada, relogio, livro, balao, celular, feliz, bravo, cadeado, fogo, foguete, lapis, muro.
@@ -80,7 +102,7 @@ Só para estilos com `"visual": "pixel"`. Quando usar cada uma: `docs/pixelado.m
 Na palavra atrás da cabeça, `"atras": { "texto": "GRÁTIS", "em": 12, "repete": true }` empilha três linhas.
 
 ## Vídeo deitado
-`node core/montar-horizontal.mjs <nome>` usa as cenas `pessoa`, `lado` e `grafico`, os mesmos gráficos e `capitulos`: `de`, `titulo` (formato 12).
+`node core/montar-horizontal.mjs <nome>` usa as cenas `pessoa`, `lado` e `grafico`, `apoio` (`modo`: `cheia` ou `lado`), os mesmos gráficos e `capitulos`: `de`, `titulo` (formato 12). Na cena `pessoa`, um `grafico` com `"cartao": "esquerda"` ou `"direita"` aparece pequeno ao lado, sem dividir a tela.
 
 ## Zoom que fecha e abre
 Na cena: `"zooms": [{ "em": 31, "ate": 36, "forca": 1 }]`. Fecha na palavra `em` e abre depois da palavra `ate`. `forca` 2 é o dobro. Sem `ate`, o zoom é seco e fica.

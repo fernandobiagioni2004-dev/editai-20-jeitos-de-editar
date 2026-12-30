@@ -11,7 +11,7 @@ const limpar = (t) => t.replace(/[^\p{L}\p{N}]/gu, "");
 
 export function transcrever(video, pasta, modelo, vocabulario) {
   const arqModelo = join(homedir(), ".cache", "hyperframes", "whisper", "models", `ggml-${modelo}.bin`);
-  const temWhisper = !spawnSync("whisper-cli", ["--help"], { encoding: "utf8" }).error;
+  const temWhisper = spawnSync("whisper-cli", ["--help"], { encoding: "utf8" }).status === 0; // instalado mas quebrado (falta uma DLL, por exemplo) conta como ausente
   if (!temWhisper || !existsSync(arqModelo)) {
     // Primeira vez no computador: o HyperFrames baixa o modelo e devolve uma transcrição mais simples.
     const fim = JSON.parse(hyperframes(["transcribe", video, "--model", modelo, "--language", "pt", "--json"], { cwd: pasta }).stdout.trim().split("\n").at(-1));

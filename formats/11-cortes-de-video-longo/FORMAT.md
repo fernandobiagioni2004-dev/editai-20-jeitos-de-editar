@@ -8,8 +8,9 @@ Vale também `docs/pecas.md` e as regras gerais do formato 13.
 
 ## Preparo
 1. Rode o corte uma vez no vídeo inteiro (projeto `<nome>-inteiro`) só para ler a transcrição.
-2. Sugira de 3 a 5 trechos de 10 a 60 segundos. Cada um precisa de gancho no começo, uma ideia só e um final. Mostre à pessoa o começo e o fim de cada um e espere ela escolher.
-3. Para cada trecho escolhido: `node core/cortar.mjs entrada/<video> <nome>-1 --trecho 12-48 --centro 0.5`. `--centro` é onde o rosto está na largura do vídeo deitado, de 0 a 1. Se o rosto ficar grande demais, acrescente `--moldura`: a imagem fica no meio, sobre um fundo desfocado.
+2. Leia tudo e dê uma nota de 0 a 10 a cada trecho candidato, somando: gancho nos primeiros 3 segundos (0 a 3), faz sentido sozinho (0 a 3), uma ideia só com final (0 a 2), algo concreto: número, exemplo ou história (0 a 2). Guarde em `projetos/<nome>-inteiro/ranking.json`: `inicio`, `fim`, `titulo`, `nota`, `motivo`. Dois trechos não podem repetir a mesma ideia.
+   Mostre os melhores à pessoa, do maior para o menor, com a primeira frase, a última e o porquê em uma linha. Espere ela escolher. Abaixo de 6, não sugira: diga que a gravação rendeu menos.
+3. Para cada trecho escolhido: `node core/cortar.mjs entrada/<video> <nome>-1 --trecho 12-48 --reaproveitar <nome>-inteiro`. A transcrição é aproveitada e o recorte segue o rosto sozinho; com duas pessoas no quadro, mostra quem fala. Ficou torto: prenda com `--centro 0.5`, o lugar do rosto na largura, de 0 a 1. Se o rosto ficar grande demais, acrescente `--moldura`: a imagem fica no meio, sobre um fundo desfocado.
 
 ## Estrutura
 1. `gancho` fixo no alto, do começo ao fim: quem chega no meio entende o assunto.

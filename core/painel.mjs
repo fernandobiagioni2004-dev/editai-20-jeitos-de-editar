@@ -6,11 +6,12 @@ import { createReadStream, createWriteStream, existsSync, mkdirSync, readdirSync
 import http from "node:http";
 import { basename, extname, join, relative } from "node:path";
 import { contraste, coresDaMarca, LETRAS } from "./cores.mjs";
+import { abrirGosto, apagarGosto, descrever } from "./gosto.mjs";
 import { GRUPOS, lerFormatos } from "./formatos.mjs";
 import { acharEstilo, falhar, gravarJson, lerJson, listarEstilos, MINHA, naSkill, RAIZ, TRABALHO } from "./util.mjs";
 
 const opcao = (n) => { const i = process.argv.indexOf("--" + n); return i < 0 ? null : process.argv[i + 1] ?? ""; };
-const PROJETOS = join(TRABALHO, "projetos"), ESCOLHAS = join(PROJETOS, "escolhas.json"), ULTIMA = join(MINHA, "ultima.json"), MUSICAS = join(PROJETOS, "_musicas"), IMAGENS = join(PROJETOS, "_imagens"), ENTRADA = join(TRABALHO, "entrada");
+const PROJETOS = join(TRABALHO, "projetos"), ESCOLHAS = join(PROJETOS, "escolhas.json"), ULTIMA = join(MINHA, "ultima.json"), MUSICAS = join(PROJETOS, "_musicas"), IMAGENS = join(PROJETOS, "_imagens"), CLIPES = join(PROJETOS, "_clipes"), LOTE = join(PROJETOS, "lote.json"), ENTRADA = join(TRABALHO, "entrada");
 // Fora do pacote, a gravação pode estar solta na pasta que a pessoa abriu.
 const SOLTA = TRABALHO !== RAIZ, DO_PACOTE = ["entrada", "projetos", "saida"];
 const VIDEO = /\.(mp4|mov|m4v|mkv|webm)$/i, AUDIO = /\.(mp3|wav|m4a|aac|flac)$/i, IMAGEM = /\.(png|jpe?g|webp)$/i, FONTE = /\.(woff2?|ttf|otf)$/i, FONTES = join(MINHA, "fontes"), VIVO = join(PROJETOS, "_vivo");
@@ -74,11 +75,11 @@ const lidos = new Map();
 function medir(arq) {
   const chave = arq + statSync(arq).mtimeMs;
   if (!lidos.has(chave)) {
-    const r = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,width,height:stream_side_data=rotation:format=duration", "-of", "json", arq], { encoding: "utf8" });
+    const r = spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=codec_type,width,height,avg_frame_rate:stream_side_data=rotation:format=duration", "-of", "json", arq], { encoding: "utf8" });
     let d = {};
     try { d = JSON.parse(r.stdout); } catch { /* sem ffprobe ou arquivo quebrado: aparece sem os dados */ }
     const v = d.streams?.find((s) => s.codec_type === "video"), girado = Math.abs(v?.side_data_list?.find((s) => s.rotation)?.rotation || 0) % 180 === 90;
-    lidos.set(chave, { segundos: Math.round(+d.format?.duration || 0), deitado: v ? (girado ? v.height > v.width : v.width > v.height) : null });
+    lidos.set(chave, { segundos: Math.round(+d.format?.duration || 0), deitado: v ? (girado ? v.height > v.width : v.width > v.height) : null, ...(v && { lado: Math.min(v.width, v.height), fps: (([a, b]) => (b ? a / b : 0))(String(v.avg_frame_rate).split("/").map(Number)) }) });
   }
   return lidos.get(chave);
 }
@@ -92,8 +93,11 @@ function dados() {
   try { ultima = lerJson(existsSync(ESCOLHAS) ? ESCOLHAS : ULTIMA); } catch { /* primeira vez */ }
   return { grupos: GRUPOS.map(([g]) => g), formatos, estilos, fixo, ultima, videos: arquivos(VIDEO), sons: arquivos(AUDIO),
     pastas: itens.filter((e) => e.pasta).map((e) => ({ nome: e.nome, arq: e.arq, paginas: ler(e.cheio, "").filter((f) => IMAGEM.test(f.nome)).length })).filter((p) => p.paginas),
-    trilhas: TRILHAS, musicas: guardados(MUSICAS, AUDIO), fontes: existsSync(FONTES) ? readdirSync(FONTES).filter((f) => FONTE.test(f)) : [], imagens: guardados(IMAGENS, IMAGEM), faltam: FALTAM };
+    trilhas: TRILHAS, musicas: guardados(MUSICAS, AUDIO), fontes: existsSync(FONTES) ? readdirSync(FONTES).filter((f) => FONTE.test(f)) : [], imagens: guardados(IMAGENS, IMAGEM), clipes: guardados(CLIPES, VIDEO), gosto: abrirGosto().regras.map(descrever), loteAberto: loteAberto(), faltam: FALTAM };
 }
+
+/** Quantos vídeos de um lote anterior ainda não terminaram. */
+function loteAberto() { try { return lerJson(LOTE).videos.filter((v) => !["exportado", "falhou"].includes(v.estado)).length; } catch { return 0; } }
 
 const texto = (v, max) => String(v || "").trim().slice(0, max);
 function conferir(e) {
@@ -116,8 +120,10 @@ function conferir(e) {
     const estilo = v.estilo || e.estilo;
     if (!estiloExiste(estilo)) return "Escolha um estilo.";
     const k = +e.exportacao?.lado, lado = [720, 1080, 2160].includes(k) ? k : 1080, fps = [24, 30, 60].includes(+e.exportacao?.fps) ? +e.exportacao.fps : 30, longo = Math.round(lado * 16 / 9);
-    videos.push({ ...usados, formato: f.pasta, nomeDoFormato: f.nome, estilo, observacoes: texto(v.observacoes, 1000),
-      exportacao: { tamanho: f.deitado ? `${longo}x${lado}` : `${lado}x${longo}`, fps, opcoes: `--fps ${fps}` + (lado === 2160 ? ` --resolution ${f.deitado ? "landscape" : "portrait"}-4k` : ""), ...(lado === 720 && { reduzirPara: f.deitado ? "1280:720" : "720:1280" }) } });
+    if (v.voz && (![...d.sons, ...d.musicas].some((x) => x.arq === v.voz) || v.voz === v.video)) return "Não achei o áudio do microfone.";
+    if (v.voz && v.voz === e.musica) return "O mesmo áudio está marcado como voz e como música. Escolha um dos dois.";
+    videos.push({ ...usados, ...(v.voz && { voz: v.voz }), formato: f.pasta, nomeDoFormato: f.nome, estilo, observacoes: texto(v.observacoes, 1000),
+      exportacao: { lado, tamanho: f.deitado ? `${longo}x${lado}` : `${lado}x${longo}`, fps, opcoes: `--fps ${fps}` + (lado === 2160 ? ` --resolution ${f.deitado ? "landscape" : "portrait"}-4k` : ""), ...(lado === 720 && { reduzirPara: f.deitado ? "1280:720" : "720:1280" }) } });
   }
   if (new Set(videos.map((v) => v.video)).size < videos.length) return "O mesmo vídeo foi marcado duas vezes.";
   if (e.musica && ![...d.trilhas, ...d.sons, ...d.musicas].some((m) => m.arq === e.musica)) return "Não achei essa música.";
@@ -128,8 +134,9 @@ function conferir(e) {
   if (novo) for (const v of videos) if (v.estilo === e.estilo) v.estilo = novo.id;
   const preferencias = { musica: e.musica || "", ...(e.efeitos === "baixos" && { efeitosSonoros: 0.2 }), ...(e.efeitos === "principais" && { soPrincipais: true }), ...(e.efeitos === "sem" && { efeitosSonoros: 0 }), ...(!novo && e.estilo !== "minha-marca" && aparencia(e)) };
   const arroba = texto(e.arroba, 60).replace(/^@+/, ""), cortes = videos[0].formato.startsWith("11") ? { quantos: [3, 5, 10].includes(+e.cortes?.quantos) ? +e.cortes.quantos : 5, duracao: ["até 30 s", "30 a 60 s", "60 a 90 s"].includes(e.cortes?.duracao) ? e.cortes.duracao : "30 a 60 s" } : null;
-  return { caminho: e.caminho, ...(e.caminho === "zero" && { nivel: e.nivel }), videos, preferencias, arroba: arroba ? "@" + arroba : "", ...(cortes && { cortes }), imagens: (Array.isArray(e.imagens) ? e.imagens : []).filter((a) => d.imagens.some((x) => x.arq === a)),
-    conferirNaInternet: !!e.fatos, observacoes: texto(e.observacoes, 4000), painel: { formato: e.formato || "", estilo: novo?.id || e.estilo, musica: e.musica || "", efeitos: e.efeitos || "estilo", cor: novo ? "" : e.cor || "", fundo: novo ? "" : e.fundo || "", fonte: novo ? "" : e.fonte || "", legenda: { tipo: (!novo && L.tipo) || "estilo", tamanho: (!novo && L.tamanho) || "estilo" }, movimento: (!novo && e.movimento) || "estilo", exportacao: { lado: +e.exportacao?.lado || 1080, fps: +e.exportacao?.fps || 30 }, fatos: !!e.fatos } };
+  const lote = videos.length > 1 && { lote: { aprovacao: e.lote?.aprovacao === "tudo" ? "tudo" : "cada", juntos: [1, 2, 3].includes(+e.lote?.juntos) ? +e.lote.juntos : 1 } };
+  return { caminho: e.caminho, ...(e.caminho === "zero" && { nivel: e.nivel }), ...lote, videos, preferencias, arroba: arroba ? "@" + arroba : "", ...(cortes && { cortes }), imagens: (Array.isArray(e.imagens) ? e.imagens : []).filter((a) => d.imagens.some((x) => x.arq === a)),
+    clipes: (Array.isArray(e.clipes) ? e.clipes : []).filter((a) => d.clipes.some((x) => x.arq === a)), conferirNaInternet: !!e.fatos, observacoes: texto(e.observacoes, 4000), painel: { formato: e.formato || "", estilo: novo?.id || e.estilo, musica: e.musica || "", efeitos: e.efeitos || "estilo", cor: novo ? "" : e.cor || "", fundo: novo ? "" : e.fundo || "", fonte: novo ? "" : e.fonte || "", legenda: { tipo: (!novo && L.tipo) || "estilo", tamanho: (!novo && L.tamanho) || "estilo" }, movimento: (!novo && e.movimento) || "estilo", exportacao: { lado: +e.exportacao?.lado || 1080, fps: +e.exportacao?.fps || 30 }, fatos: !!e.fatos } };
 }
 
 const TIPO = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".otf": "font/otf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4", ".m4v": "video/mp4", ".mov": "video/mp4", ".webm": "video/webm", ".mp3": "audio/mpeg", ".wav": "audio/wav", ".m4a": "audio/mp4" };
@@ -169,10 +176,11 @@ const servidor = http.createServer((req, res) => {
     return enviar(req, res, arq);
   }
   if (req.method !== "POST") { res.writeHead(405); return res.end(); }
+  if (url.pathname === "/api/gosto") { const n = url.searchParams.get("n"); return json(res, apagarGosto(n === "tudo" ? n : Number(n)) ? 200 : 400, {}); }
   if (url.pathname === "/api/conversa") { json(res, 200, {}); return sair("CONVERSA", 0); }
   if (url.pathname === "/api/arquivo") {
     // tipo: [pasta, o que aceita, peso máximo em MB, aviso]. Nunca substitui um arquivo que já existe.
-    const [dir, re, mb, aviso] = { musica: [MUSICAS, AUDIO, 200, "Use um áudio: MP3, WAV, M4A, AAC ou FLAC."], imagem: [IMAGENS, IMAGEM, 30, "Use uma imagem: PNG, JPG ou WEBP."], fonte: [FONTES, FONTE, 10, "Use um arquivo de fonte: WOFF2, WOFF, TTF ou OTF."], gravacao: [ENTRADA, VIDEO, 8000, "Use um vídeo: MP4, MOV, M4V, MKV ou WEBM."] }[url.searchParams.get("tipo")] || [];
+    const [dir, re, mb, aviso] = { musica: [MUSICAS, AUDIO, 200, "Use um áudio: MP3, WAV, M4A, AAC ou FLAC."], imagem: [IMAGENS, IMAGEM, 30, "Use uma imagem: PNG, JPG ou WEBP."], clipe: [CLIPES, VIDEO, 2000, "Use um vídeo: MP4, MOV, M4V, MKV ou WEBM."], fonte: [FONTES, FONTE, 10, "Use um arquivo de fonte: WOFF2, WOFF, TTF ou OTF."], gravacao: [ENTRADA, VIDEO, 8000, "Use um vídeo: MP4, MOV, M4V, MKV ou WEBM."] }[url.searchParams.get("tipo")] || [];
     const nome = basename(url.searchParams.get("nome") || "").replace(/[^\p{L}\p{N}._ -]/gu, "").replace(/^\.+/, "").slice(-100);
     if (!dir || !re.test(nome)) return json(res, 400, { erro: aviso || "Não aceito esse arquivo." });
     mkdirSync(dir, { recursive: true });

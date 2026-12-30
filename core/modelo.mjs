@@ -1,5 +1,6 @@
 // Monta um vídeo no desenho exato do modelo do formato (os 20 vídeos da página do EditAI).
 // Uso: node core/modelo.mjs <projeto>   (lê projetos/<projeto>/plano.json)
+import { lerRosto } from "./cena.mjs";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { semQuique } from "../components/base.mjs";
@@ -48,10 +49,10 @@ const fala = (quem) => blocos.filter((b) => (b.quem || "ele") === quem && !b.mud
 let video = null;
 if (plano.pessoa === "gravacao") {
   const arq = join(pasta, "assets", "recorte.webm");
-  if (!plano.rosto) falhar('Diga onde está o rosto na gravação: "rosto": {"topo": 500, "queixo": 900, "centro": 540}.');
+  const rosto = lerRosto(pasta, plano) ?? falhar('Não achei o rosto na gravação. Rode node core/rosto.mjs ' + nome + ' ou diga onde ele está: "rosto": {"topo": 500, "queixo": 900, "centro": 540}.'), { topo, queixo, centro } = rosto;
   if (!existsSync(arq)) hyperframes(["remove-background", join(pasta, "assets", "video.mp4"), "-o", arq, "--quality", "best"], { cwd: pasta });
-  const [w, h] = rodar("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(pasta, "assets", "video.mp4")]).stdout.trim().split(",").map(Number);
-  video = { arq: "assets/recorte.webm", w, h, ...plano.rosto, dur: D, faixa: 20 };
+  const [w, h] = rodar("ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", join(pasta, "assets", "video.mp4")]).stdout.trim().split(",").map(Number), k = plano.rosto ? 1 : 1080 / Math.min(w, h); // a medida automática vem na escala 1080
+  video = { arq: "assets/recorte.webm", w: w * k, h: h * k, topo, queixo, centro, dur: D, faixa: 20 };
 }
 const vivos = [];
 const P = (id, o = {}) => { vivos.push([id, o]); return pessoa(id, { W, H, ...o }, video); };
